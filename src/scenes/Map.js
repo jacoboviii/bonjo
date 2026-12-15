@@ -9,6 +9,7 @@ import {
   FOLK,
   FOLK_CSS,
   FONT,
+  DISPLAY_FONT,
   MENU_TEXT,
 } from '../ui/FolkCard.js';
 import { sfx } from '../sfx.js';
@@ -74,15 +75,16 @@ export default class Map extends Phaser.Scene {
 
   createHeader(W, H) {
     this.add
-      .text(W / 2, this.boardTop + 8 * U, t('map.title'), {
-        fontFamily: FONT,
-        fontStyle: 'bold',
-        fontSize: MENU_TEXT.display,
+      .text(W / 2, this.boardTop + 4 * U, t('map.title'), {
+        fontFamily: DISPLAY_FONT,
+        fontStyle: 'normal',
+        fontSize: MENU_TEXT.display * 1.18,
         color: FOLK_CSS.coral,
         letterSpacing: 1 * U,
       })
       .setOrigin(0.5, 0)
-      .setDepth(4);
+      .setDepth(4)
+      .setShadow(2.5 * U, 2.5 * U, FOLK_CSS.ink, 0, true, true);
 
     this.add
       .text(W / 2, this.boardTop + 44 * U, t('map.subtitle'), {
@@ -146,9 +148,16 @@ export default class Map extends Phaser.Scene {
     this.mapBottom = this.mapY + this.mapHeight;
 
     this.paper = this.add.graphics().setDepth(2);
-    this.paper.fillStyle(FOLK.paper, 1);
+    this.paper.fillStyle(FOLK.ink, 0.9);
+    this.paper.fillRect(
+      this.mapX + 2.5 * U,
+      this.mapY + 3 * U,
+      this.mapWidth,
+      this.mapHeight,
+    );
+    this.paper.fillStyle(FOLK.paperLight, 1);
     this.paper.fillRect(this.mapX, this.mapY, this.mapWidth, this.mapHeight);
-    this.paper.lineStyle(2 * U, FOLK.ink, 0.75);
+    this.paper.lineStyle(2 * U, FOLK.ink, 1);
     this.paper.strokeRect(this.mapX, this.mapY, this.mapWidth, this.mapHeight);
 
     const g = this.paper;
@@ -388,21 +397,26 @@ export default class Map extends Phaser.Scene {
     this.detailH = this.mapHeight;
 
     this.detailPanel = this.add.graphics().setDepth(3);
-    this.detailPanel.fillStyle(FOLK.paperLight, 0.5);
-    this.detailPanel.fillRoundedRect(
-      this.detailX,
-      this.detailY,
+    this.detailPanel.fillStyle(FOLK.ink, 0.5);
+    this.detailPanel.fillRect(
+      this.detailX + 2.5 * U,
+      this.detailY + 3 * U,
       this.detailW,
       this.detailH,
-      8 * U,
     );
-    this.detailPanel.lineStyle(1 * U, FOLK.ink, 0.22);
-    this.detailPanel.strokeRoundedRect(
+    this.detailPanel.fillStyle(FOLK.paperLight, 0.78);
+    this.detailPanel.fillRect(
       this.detailX,
       this.detailY,
       this.detailW,
       this.detailH,
-      8 * U,
+    );
+    this.detailPanel.lineStyle(1.5 * U, FOLK.ink, 0.8);
+    this.detailPanel.strokeRect(
+      this.detailX,
+      this.detailY,
+      this.detailW,
+      this.detailH,
     );
 
     this.detailKicker = this.add

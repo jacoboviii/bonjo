@@ -531,16 +531,18 @@ strongest dog finally getting to be unnecessary.
 
 ---
 
-## 9. Art direction — Blue-Hour Lumbral
+## 9. Art direction — raw folk-print Lumbral
 
-A limited folk-print palette (ink, cream paper, terracotta, coral, marigold,
-teal, magenta, cobalt) with cool, low-contrast backgrounds and warm, saturated
-gameplay layers. Day is clear cobalt-blue; night is deep indigo with warm
-windows. Menus use rounded cream cards, soft shadows, thin ink rules, a
-self-hosted Pixelify Sans pixel face and a single guardian paw badge. String
-lights belong to the world and night lighting, not to card trim. Agave, milpa
-rows and agricultural lots are recurring motifs. Avoid detail for its own sake:
-strong silhouettes, a few values, and readable foreground/background separation.
+A hot folk-print palette (aubergine ink, raw cream paper, terracotta, chili
+coral, marigold, teal, magenta, cobalt) with posterized cobalt-to-turquoise-to-
+marigold skies and saturated adobe, teal and violet streets. Day is bold and
+sun-baked; night is deep indigo with warm windows. Menus use cut-paper cards
+with chamfered corners, hard offset ink shadows, thick rules, coarse paper
+grain, starburst paw stamps, self-hosted Bangers display lettering and Pixelify
+Sans body type. String lights belong to the world and night lighting, not to
+card trim. Agave, milpa rows and agricultural lots are recurring motifs. Avoid
+detail for its own sake: strong silhouettes, a few values, and readable
+foreground/background separation.
 
 ### Identity: guardian first, Lumbral second
 
@@ -606,16 +608,17 @@ Rules:
 - The night wash dims the town and street dressing, while gameplay entities
   render above the flat overlay. On WebGL the lighting pass also darkens the
   entity layer, with lamp pools and Bonjo's cool halo preserving readability.
-- Title/end screens use rounded paper cards with thin ink rules, soft shadows
-  and a single guardian paw badge.
+- Title/end screens use cut-paper cards with chamfered corners, hard ink
+  shadows, coarse grain and a starburst guardian paw badge.
 - Friendly NPC dialog uses the same paper card, pauses gameplay while open and
   excludes its duration from the run timer, with the speaker's name in an
   ink nameplate inside the window instead of a floating world label.
 - Menu surfaces share the `FOLK` / `FOLK_CSS` tokens in `ui/FolkCard.js`:
-  self-hosted Pixelify Sans pixel type, soft cream surfaces, thin ink rules,
-  coral primary buttons and paper-tinted secondary buttons. The title, map,
-  objectives, dialog, respawn and end screens should not introduce one-off
-  button fills or near-matching colors.
+  Bangers display lettering, Pixelify Sans body type, raw cream cut-paper
+  surfaces, thick ink rules, hard offset shadows, coral primary buttons with
+  hard shadows and paper-tinted secondary buttons. The title, map, objectives,
+  dialog, respawn and end screens should not introduce one-off button fills or
+  near-matching colors.
   Menus use three role-based sizes from `MENU_TEXT` in `ui/FolkCard.js`:
   `display` (`14 × SCALE`, 42 px), `heading` (`8 × SCALE`, 24 px) and
   `body` (`6.5 × SCALE`, 19.5 px). The body size is the mobile floor: at a
@@ -624,9 +627,10 @@ Rules:
   additional one-off sizes.
   In-world building signs can remain `4.5 × SCALE` because they are framed by
   the street art rather than read as a paragraph; dynamic night signage uses
-  the game body size. Pixelify Sans is self-hosted under `public/fonts` (SIL
-  OFL 1.1, license included) and loaded before Phaser boots, so text textures
-  bake in the pixel face rather than a system fallback.
+  the game body size. Display headings use Bangers; Pixelify Sans and Bangers
+  are self-hosted under `public/fonts` (SIL OFL 1.1, licenses included) and
+  loaded before Phaser boots, so text textures bake in the faces rather than a
+  system fallback.
 - In-game copy uses the same role logic through `GAME_TEXT`: `display`
   (`12 × SCALE`, 36 px) for the level intro, `heading` (`8 × SCALE`, 24 px)
   for story cards, phase banners, floating combat text and combo callouts, and

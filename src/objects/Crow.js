@@ -72,10 +72,10 @@ export default class Crow extends Phaser.Physics.Arcade.Sprite {
       this.nextCaw = this.scene.time.now + 2600 + Math.random() * 1800;
       if (this.nightMode) {
         sfx.owl();
-        this.scene.floatText(this.x, this.y - 12 * S, t('float.hoot'), '#ffd166');
+        this.scene.floatText(this.x, this.y - 12 * S, t('float.hoot'), '#ffc21a');
       } else {
         sfx.caw();
-        this.scene.floatText(this.x, this.y - 12 * S, t('float.caw'), '#ffd166');
+        this.scene.floatText(this.x, this.y - 12 * S, t('float.caw'), '#ffc21a');
       }
     }
 

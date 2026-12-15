@@ -270,18 +270,18 @@ there to make them permanent.
 - **Health (3 hearts, up to 4 with life hearts) + hunger bar**, bone food, concha stamina charges, checkpoint healing and stronger dawn healing; at one heart the remaining HUD heart pulses
 - **Life hearts** placed across early, mid and late routes in every level, with three more scattered in when the final night begins; one is hidden in a marked piñata. The first raises max health, later hearts heal
 - **Map hub**: a hand-painted street map of Lumbral with CASA and Las Orillas playable, and Parroquia, Mercado and Jardín Hidalgo marked as future routes
-- **Modern folk interface**: rounded cream cards, self-hosted Pixelify Sans
-  pixel type, a three-tier menu type scale plus a mobile-safe HUD/game type
-  scale, soft shadows, guardian paw badge, flat coral/paper buttons and
-  conditional keyboard/touch prompts across title, map, pause, dialog and end
-  screens
+- **Raw folk-print interface**: cut-paper cards with chamfered corners and hard
+  ink shadows, starburst guardian paw stamps, self-hosted Bangers display type
+  plus Pixelify Sans body type, a three-tier menu scale plus a mobile-safe
+  HUD/game scale, flat coral/paper buttons and conditional keyboard/touch
+  prompts across title, map, pause, dialog and end screens
 - **Las Orillas**: a three-night field level with a continuous floor, farmhouse roofs, agave rows, field trees with jumpable branches and wasp nests, geese and an aggressive Chihuahua boss
 - **La Cuadra street**: one continuous, flat pavement with no raised levels or lethal floor gaps; verticality comes from awnings and the high rooftop routes
 - **Saved progress**: completed levels and best scores persist in localStorage and show on the map
 - **Day/night cycle driven by time shards**: collect sun shards to bring night, then moon shards to reach dawn while surviving the rival waves
 - **Time-shard exploration**: 14 sun or moon shards span each phase on separate day/night routes, and each adds four seconds; standing still no longer advances the clock
 - **Time-of-day clock**: an analog clock with a digital `06:00 → 18:00 → 06:00` readout tracks the shard-driven day and turns from gold to moonlit blue at night
-- **Blue-Hour Lumbral art direction**: warm sand paper, ink-blue outlines, coral accents, guardian paw cards and string-lit streets
+- **Raw folk-print Lumbral art direction**: posterized cobalt-to-marigold skies, saturated adobe/teal/violet streets, heavy aubergine ink, coral and marigold accents, cut-paper cards and string-lit streets
 - **Ambient wildlife**: day birds, a dawn rooster, alley cats, hooting owls, bats, and a night shift of skunks in La Cuadra or geese in Las Orillas
 - **Two-tab pause panel (O)**: Objectives for the current goal and optional Polo/bell errands; Instructions for controls and each HUD meter; **MENU** returns to the title with a leave-run confirmation
 - **Compact status HUD** for flap charges, IMPULSE stamina, health and hunger, using the same mobile-first layout on desktop and touch screens; phase clock and gate remain on-screen
@@ -323,7 +323,7 @@ bonjo/
 ├── vite.config.js
 ├── package.json
 ├── public/
-│   └── fonts/              self-hosted Pixelify Sans (SIL OFL)
+│   └── fonts/              self-hosted Pixelify Sans + Bangers (SIL OFL)
 ├── src/
 │   ├── main.js             Phaser config (432px tall, width follows aspect)
 │   ├── scale.js            SCALE=3 (432px render of a 256×144 design view)
@@ -353,8 +353,9 @@ bonjo/
 └── dist/                   production build (after `npm run build`)
 ```
 
-UI type uses the self-hosted **Pixelify Sans** (Stefie Justprince, SIL OFL 1.1);
-the license is included at `public/fonts/OFL.txt`.
+UI type uses the self-hosted **Pixelify Sans** (Stefie Justprince, SIL OFL 1.1)
+for body copy and **Bangers** (Vernon Adams, SIL OFL 1.1) for display lettering;
+the licenses are included under `public/fonts/`.
 
 The game renders at a fixed **432px height** (3× the 256×144 design view), with a
 width derived from the device's landscape aspect ratio: **768px at 16:9**, up to

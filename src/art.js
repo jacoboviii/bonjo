@@ -8,13 +8,13 @@
 
 import { SCALE } from './scale.js';
 
-const INK = 0x2b1b3d;
-const CREAM = 0xfff4e0;
-const CORAL = 0xf26b5e;
-const GOLD = 0xffd166;
-const MINT = 0x6ec6a8;
-const ORANGE = 0xf0a03c;
-const ORANGE_DARK = 0xc97a25;
+const INK = 0x1b1028;
+const CREAM = 0xfff6dc;
+const CORAL = 0xf24a2e;
+const GOLD = 0xffb21a;
+const MINT = 0x62c58c;
+const ORANGE = 0xf07a28;
+const ORANGE_DARK = 0xc24a1c;
 
 // Every drawing call is written in design units (as if the game were 256x144)
 // and scaled here by SCALE, so textures are generated at 3x resolution.
@@ -73,25 +73,25 @@ export function buildTextures(scene) {
   makeWaspSwarm(scene);
   makeTimeShard(scene, 'sunShard', false);
   makeTimeShard(scene, 'moonShard', true);
-  makeCat(scene, 'cat', 0xd98a4f, 0xffd166);
-  makeCat(scene, 'catGray', 0x6a5a70, 0xffd166);
+  makeCat(scene, 'cat', 0xd98a4f, 0xffb21a);
+  makeCat(scene, 'catGray', 0x6a5a70, 0xffb21a);
   makeBird(scene);
   makeRooster(scene);
   makeFence(scene);
-  makeForegroundHouse(scene, 'foregroundHouseA', 0xc46b4a, 0x8a4f3a, 0xffd166);
-  makeForegroundHouse(scene, 'foregroundHouseB', 0x2f7f78, 0x1d4a47, 0xf2b544);
-  makeForegroundHouse(scene, 'foregroundHouseC', 0xd99a63, 0xb5533a, 0x2f7f78);
+  makeForegroundHouse(scene, 'foregroundHouseA', 0xe0582f, 0x5c1f35, 0xffb21a);
+  makeForegroundHouse(scene, 'foregroundHouseB', 0x008c8c, 0x123b4a, 0xffb21a);
+  makeForegroundHouse(scene, 'foregroundHouseC', 0xf2a93b, 0xb62f2f, 0x008c8c);
   makeForegroundWindows(scene);
   makeStringLights(scene);
   makeStreetProps(scene);
   makeSparkArc(scene);
   makeLightCone(scene);
   makeLampGlow(scene);
-  makeCar(scene, 'carA', 0xf26b5e, 0xfff4e0, 'sedan');
-  makeCar(scene, 'carB', 0x6ec6a8, 0xfff4e0, 'hatch');
-  makeCar(scene, 'carC', 0xffd166, 0x2b1b3d, 'pickup');
-  makeBike(scene, 'bikeMint', 0x6ec6a8);
-  makeBike(scene, 'bikeCoral', 0xf26b5e);
+  makeCar(scene, 'carA', 0xf24a2e, 0xfff6dc, 'sedan');
+  makeCar(scene, 'carB', 0x62c58c, 0xfff6dc, 'hatch');
+  makeCar(scene, 'carC', 0xffb21a, 0x1b1028, 'pickup');
+  makeBike(scene, 'bikeMint', 0x62c58c);
+  makeBike(scene, 'bikeCoral', 0xf24a2e);
   makeGate(scene);
   makeTacoCart(scene);
   makePolo(scene);
@@ -172,12 +172,12 @@ function mixColor(a, b, t) {
 function makeSky(scene) {
   const g = gfx(scene);
 
-  // Graphics gradients don't survive generateTexture (canvas renderer), so
-  // paint the clear-day sky as horizontal bands instead.
-  const bands = 90;
-  const top = 0x2b5b96;
-  const mid = 0x82b6df;
-  const bottom = 0xf7d5a8;
+  // Posterized bands instead of a smooth gradient: a raw screen-print sky
+  // from deep cobalt through turquoise to a marigold horizon.
+  const bands = 18;
+  const top = 0x1a3d9c;
+  const mid = 0x2fa8c9;
+  const bottom = 0xffc24b;
   for (let i = 0; i < bands; i++) {
     const t = i / (bands - 1);
     const color =
@@ -194,10 +194,10 @@ function makeSky(scene) {
 
 function makeOrillasSky(scene) {
   const g = gfx(scene);
-  const bands = 90;
-  const top = 0x2b5d88;
-  const mid = 0x9fc6c8;
-  const bottom = 0xf2c48c;
+  const bands = 18;
+  const top = 0x1f4a9c;
+  const mid = 0x4bb7c9;
+  const bottom = 0xffd06a;
   for (let i = 0; i < bands; i++) {
     const t = i / (bands - 1);
     const color =
@@ -304,24 +304,20 @@ function makeOrillasNearTown(scene) {
 
 function makeSun(scene) {
   const g = gfx(scene);
-  g.lineStyle(1, GOLD, 0.42);
-  g.lineBetween(24, 2, 24, 7);
-  g.lineBetween(24, 41, 24, 46);
-  g.lineBetween(2, 24, 7, 24);
-  g.lineBetween(41, 24, 46, 24);
-  g.lineBetween(8, 8, 12, 12);
-  g.lineBetween(36, 36, 40, 40);
-  g.lineBetween(40, 8, 36, 12);
-  g.lineBetween(12, 36, 8, 40);
-
-  g.fillStyle(GOLD, 0.14);
-  g.fillCircle(24, 24, 17);
-  g.fillStyle(GOLD, 0.32);
+  // Bold cut-paper rays around a flat marigold disc.
+  g.lineStyle(2, GOLD, 0.82);
+  for (let i = 0; i < 12; i++) {
+    const a = (i * Math.PI * 2) / 12;
+    const r0 = i % 2 === 0 ? 15 : 16;
+    const r1 = i % 2 === 0 ? 22 : 20;
+    g.lineBetween(24 + Math.cos(a) * r0, 24 + Math.sin(a) * r0, 24 + Math.cos(a) * r1, 24 + Math.sin(a) * r1);
+  }
+  g.fillStyle(CORAL, 0.92);
   g.fillCircle(24, 24, 14);
   g.fillStyle(GOLD, 1);
-  g.fillCircle(24, 24, 11);
+  g.fillCircle(24, 24, 11.5);
   g.fillStyle(CREAM, 1);
-  g.fillCircle(20, 20, 4);
+  g.fillCircle(20.5, 20, 3.6);
   g.generateTexture('sun', 48, 48);
   g.destroy();
 }
@@ -338,7 +334,7 @@ function makeMoon(scene) {
   g.fillCircle(24, 24, 16);
   g.fillStyle(0xf3dfb7, 1);
   g.fillCircle(23, 23, 15);
-  g.fillStyle(0xfff4e0, 1);
+  g.fillStyle(0xfff6dc, 1);
   g.fillCircle(21, 21, 12);
   g.fillStyle(0xfffbf0, 0.75);
   g.fillCircle(18, 18, 6);
@@ -394,19 +390,23 @@ function makeTown(scene, key = 'town', night = false) {
   const H = 100;
 
   // distant mountains, cool with distance
-  g.fillStyle(0x4a6f8a, 1);
+  g.fillStyle(0x34388f, 1);
   for (const off of [-W, 0, W]) {
     g.fillTriangle(off + 10, 82, off + 70, 44, off + 130, 82);
     g.fillTriangle(off + 110, 82, off + 165, 52, off + 225, 82);
     g.fillTriangle(off + 215, 82, off + 265, 36, off + 315, 82);
+    g.fillStyle(0x4b4bb0, 0.7);
+    g.fillTriangle(off + 48, 82, off + 70, 44, off + 92, 82);
+    g.fillTriangle(off + 238, 82, off + 265, 36, off + 292, 82);
+    g.fillStyle(0x34388f, 1);
   }
 
   // agricultural fields at the edge of town
-  g.fillStyle(0x6f8f5a, 1);
+  g.fillStyle(0x4f9f63, 1);
   g.fillRect(0, 79, W, 21);
-  g.fillStyle(0x557044, 1);
+  g.fillStyle(0x31734b, 1);
   for (let x = 0; x < W; x += 9) g.fillRect(x, 81, 4, 19);
-  g.fillStyle(0x4f8877, 1);
+  g.fillStyle(0x178f8a, 1);
   for (const ax of [10, 44, 78, 116, 150, 184, 218, 252, 286, 312]) {
     for (const off of [-W, 0, W]) {
       const x = ax + off;
@@ -416,7 +416,7 @@ function makeTown(scene, key = 'town', night = false) {
       g.fillTriangle(x + 2, 93, x + 7, 70, x + 8, 93);
     }
   }
-  g.fillStyle(0x7fb8a0, 1);
+  g.fillStyle(0x74d6a5, 1);
   for (const ax of [10, 44, 78, 116, 150, 184, 218, 252, 286, 312]) {
     for (const off of [-W, 0, W]) {
       const x = ax + off;
@@ -428,12 +428,12 @@ function makeTown(scene, key = 'town', night = false) {
 
   // low houses with flat roofs and lit windows
   const buildings = [
-    { x: -12, w: 36, h: 30, c: 0x8a5a44, r: 0x5a3328, win: 2 },
-    { x: 26, w: 30, h: 38, c: 0x9a6a4a, r: 0x5a3328, win: 2 },
-    { x: 94, w: 26, h: 34, c: 0x9a7a4f, r: 0x5a3328, win: 2 },
-    { x: 164, w: 30, h: 40, c: 0x7a6a52, r: 0x5a3328, win: 2 },
-    { x: 254, w: 34, h: 32, c: 0x9a5f4a, r: 0x5a3328, win: 2 },
-    { x: 290, w: 30, h: 36, c: 0x6f8a80, r: 0x4a2f2a, win: 2 },
+    { x: -12, w: 36, h: 30, c: 0xd44a2f, r: 0x5c1f35, win: 2 },
+    { x: 26, w: 30, h: 38, c: 0xf07a2b, r: 0x5c1f35, win: 2 },
+    { x: 94, w: 26, h: 34, c: 0xe6a12e, r: 0x5c1f35, win: 2 },
+    { x: 164, w: 30, h: 40, c: 0x6e4a9e, r: 0x2f1c4a, win: 2 },
+    { x: 254, w: 34, h: 32, c: 0xc7442f, r: 0x5c1f35, win: 2 },
+    { x: 290, w: 30, h: 36, c: 0x178f8a, r: 0x173b4a, win: 2 },
   ];
 
   const drawBuilding = (b, off) => {
@@ -449,7 +449,7 @@ function makeTown(scene, key = 'town', night = false) {
     g.fillRect(x + b.w - 2, top - 3, 2, 6);
 
     // windows
-    g.fillStyle(night ? 0xffcf6a : 0x3a2d43, 1);
+    g.fillStyle(night ? 0xffcf6a : 0x241633, 1);
     for (let row = 0; row < b.win; row++) {
       for (let wx = x + 5; wx < x + b.w - 5; wx += 11) {
         g.fillRect(wx, top + 6 + row * 10, 3, 4);
@@ -457,7 +457,7 @@ function makeTown(scene, key = 'town', night = false) {
     }
 
     // door
-    g.fillStyle(0x3a241f, 1);
+    g.fillStyle(0x2b1730, 1);
     g.fillRect(x + Math.floor(b.w / 2) - 2, 80 - 9, 5, 9);
   };
 
@@ -468,30 +468,30 @@ function makeTown(scene, key = 'town', night = false) {
   // parish church tower and cross
   for (const off of [-W, 0, W]) {
     const x = 224 + off;
-    g.fillStyle(0x9a7a5a, 1);
+    g.fillStyle(0xf0a12e, 1);
     g.fillRect(x, 30, 24, 50);
-    g.fillStyle(0x5a3328, 1);
+    g.fillStyle(0x5c1f35, 1);
     g.fillRect(x - 2, 28, 28, 3);
-    g.fillStyle(0x8a5a44, 1);
+    g.fillStyle(0xd44a2f, 1);
     g.fillRect(x + 2, 34, 20, 6);
-    g.fillStyle(0x2b1b3d, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillRect(x + 8, 36, 8, 3);
-    g.fillStyle(0x8a5a44, 1);
+    g.fillStyle(0xd44a2f, 1);
     g.fillTriangle(x + 2, 30, x + 22, 30, x + 12, 22);
-    g.fillStyle(0xd9b26a, 1);
+    g.fillStyle(0xffd24a, 1);
     g.fillRect(x + 11, 12, 2, 16);
     g.fillRect(x + 7, 16, 10, 2);
   }
 
   // rooftop details
   for (const off of [-W, 0, W]) {
-    g.fillStyle(0x2b1b3d, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillRect(46 + off, 34, 1, 8);
     g.fillRect(170 + off, 30, 1, 10);
     g.fillStyle(0x6f8a80, 1);
     g.fillRect(100 + off, 36, 8, 6);
     g.fillRect(102 + off, 33, 4, 3);
-    g.fillStyle(0x2b1b3d, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillRect(101 + off, 42, 1, 8);
     g.fillRect(106 + off, 42, 1, 8);
   }
@@ -509,29 +509,29 @@ function makeNearTown(scene, key = 'nearTown', night = false) {
   const H = 100;
 
   const blocks = [
-    { x: 0, w: 44, top: 50, body: 0x7d4b58, roof: 0x382431, trim: 0xa86570, a: 0xf26b5e, b: 0xfff4e0, sign: 0xffd166 },
-    { x: 58, w: 34, top: 58, body: 0x5d7a74, roof: 0x2c3b39, trim: 0x82a39a, a: 0x6ec6a8, b: 0x1b1029, sign: 0xf26b5e },
-    { x: 104, w: 38, top: 46, body: 0x8a5a44, roof: 0x3f2927, trim: 0xb07a5a, a: 0xffd166, b: 0x8a4f3a, sign: 0x6ec6a8 },
-    { x: 154, w: 30, top: 61, body: 0x655a78, roof: 0x30263c, trim: 0x8b7ea0, a: 0xb45cd6, b: 0xfff4e0, sign: 0xffd166 },
+    { x: 0, w: 44, top: 50, body: 0xd94a32, roof: 0x4b1733, trim: 0xffb24a, a: CORAL, b: CREAM, sign: GOLD },
+    { x: 58, w: 34, top: 58, body: 0x0f8f8f, roof: 0x15374a, trim: 0x8ee0c0, a: MINT, b: INK, sign: CORAL },
+    { x: 104, w: 38, top: 46, body: 0xe08a2f, roof: 0x4b1733, trim: 0xffc15a, a: GOLD, b: 0xb5382e, sign: MINT },
+    { x: 154, w: 30, top: 61, body: 0x6c3f9e, roof: 0x281735, trim: 0xb07ae6, a: 0xd72d78, b: CREAM, sign: GOLD },
     // 184..252 is open field + church alley; keep the tower visible.
-    { x: 252, w: 40, top: 56, body: 0x4f6f6a, roof: 0x293c3a, trim: 0x78a39a, a: 0x6ec6a8, b: 0xfff4e0, sign: 0xf26b5e },
+    { x: 252, w: 40, top: 56, body: 0x147f78, roof: 0x143538, trim: 0x67d6b2, a: MINT, b: CREAM, sign: CORAL },
     // 292..320 stays an open planted edge.
   ];
 
   // low fence / retaining wall in the church alley
-  g.fillStyle(0x2b1b3d, 0.85);
+  g.fillStyle(INK, 0.9);
   g.fillRect(208, 88, 44, 1);
   for (let x = 210; x < 252; x += 6) g.fillRect(x, 86, 1, 12);
-  g.fillStyle(0x3a2836, 1);
+  g.fillStyle(0x2b1730, 1);
   g.fillRect(0, 96, W, 4);
 
   // a little agave patch growing in the church alley
   const alleyAgave = (x) => {
-    g.fillStyle(0x315f54, 1);
+    g.fillStyle(0x0d6f78, 1);
     g.fillTriangle(x, 94, x + 3, 84, x + 6, 94);
     g.fillTriangle(x, 94, x - 4, 86, x, 94);
     g.fillTriangle(x + 6, 94, x + 9, 86, x + 6, 94);
-    g.fillStyle(0x4f8a79, 1);
+    g.fillStyle(0x43c7a0, 1);
     g.fillTriangle(x, 94, x + 3, 87, x + 5, 94);
     g.fillTriangle(x + 1, 94, x - 2, 88, x + 1, 94);
     g.fillRect(x + 3, 85, 1, 3);
@@ -541,10 +541,10 @@ function makeNearTown(scene, key = 'nearTown', night = false) {
   alleyAgave(245);
 
   // planted lots between the thinner row of houses
-  g.fillStyle(0x6b4a35, 1);
+  g.fillStyle(0xb85a2c, 1);
   g.fillRect(184, 86, 24, 10);
   g.fillRect(292, 86, 28, 10);
-  g.fillStyle(0x54382b, 1);
+  g.fillStyle(0x7e2f22, 1);
   for (let x = 184; x < 320; x += 6) g.fillRect(x, 90, 3, 1);
   alleyAgave(190);
   alleyAgave(202);
@@ -559,7 +559,7 @@ function makeNearTown(scene, key = 'nearTown', night = false) {
     // body + side falloff
     g.fillStyle(b.body, 1);
     g.fillRect(x, top, w, H - top);
-    g.fillStyle(0x1b1029, 0.22);
+    g.fillStyle(0x1b1028, 0.22);
     g.fillRect(x + w - 4, top, 4, H - top);
 
     // parapet and roof trim
@@ -580,21 +580,21 @@ function makeNearTown(scene, key = 'nearTown', night = false) {
         const wx = x + 6 + c * 10;
         if (wx + 6 > x + w - 4) continue;
         const lit = night && (c + row + b.x) % 3 !== 0;
-        g.fillStyle(0x1b1029, 0.85);
+        g.fillStyle(0x1b1028, 0.85);
         g.fillRect(wx - 1, wy - 1, 7, 7);
         g.fillStyle(lit ? 0xffcf6a : 0x3a2d43, 1);
         g.fillRect(wx, wy, 5, 5);
-        g.fillStyle(0x1b1029, 0.65);
+        g.fillStyle(0x1b1028, 0.65);
         g.fillRect(wx + 2, wy, 1, 5);
       }
     }
 
     // sign band above the awning
-    g.fillStyle(0x1b1029, 0.45);
+    g.fillStyle(0x1b1028, 0.45);
     g.fillRect(x + 6, 60, w - 12, 8);
     g.fillStyle(b.sign, 1);
     g.fillRect(x + 7, 61, w - 14, 5);
-    g.fillStyle(0x1b1029, 0.8);
+    g.fillStyle(0x1b1028, 0.8);
     const letters = Math.max(1, Math.floor((w - 18) / 6));
     for (let i = 0; i < letters; i++) {
       g.fillRect(x + 9 + i * 6, 63, 3, 1);
@@ -614,22 +614,22 @@ function makeNearTown(scene, key = 'nearTown', night = false) {
     }
 
     // storefront glass and door
-    g.fillStyle(0x1b1029, 0.9);
+    g.fillStyle(0x1b1028, 0.9);
     g.fillRect(x + 5, 78, w - 16, 15);
     g.fillStyle(night ? 0xffcf6a : 0x3a2d43, 0.9);
     g.fillRect(x + 6, 79, w - 18, 13);
-    g.fillStyle(0x1b1029, 0.75);
+    g.fillStyle(0x1b1028, 0.75);
     g.fillRect(x + 6 + Math.floor((w - 18) / 2), 79, 1, 13);
     g.fillRect(x + 6, 85, w - 18, 1);
 
     // door
     g.fillStyle(0x241625, 1);
     g.fillRect(x + w - 10, 78, 6, 19);
-    g.fillStyle(0xffd166, 1);
+    g.fillStyle(0xffb21a, 1);
     g.fillRect(x + w - 5, 87, 1, 1);
 
     // rooftop water tank / antenna
-    g.fillStyle(0x2b1b3d, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillRect(x + 7, top - 10, 9, 8);
     g.fillStyle(0x6a5a70, 1);
     g.fillRect(x + 7, top - 10, 9, 2);
@@ -651,7 +651,7 @@ function makeNearTown(scene, key = 'nearTown', night = false) {
   for (const b of blocks) drawBlock(b);
 
   // laundry line between two rooftops
-  g.lineStyle(0.5, 0x2b1b3d, 0.65);
+  g.lineStyle(0.5, 0x1b1028, 0.65);
   g.lineBetween(80, 42, 126, 42);
   const clothes = [
     [84, 43, 5, 4, CORAL],
@@ -675,20 +675,20 @@ function makeCar(scene, key, body, roof, variant) {
   const H = 22;
 
   // shadow
-  g.fillStyle(0x1b1029, 0.3);
+  g.fillStyle(0x1b1028, 0.3);
   g.fillRect(3, 19, 38, 3);
 
   if (variant === 'pickup') {
     // bed at the rear (left), cab at the front (right)
     g.fillStyle(body, 1);
     g.fillRect(3, 10, 38, 8);
-    g.fillStyle(0x2b1b3d, 0.25);
+    g.fillStyle(0x1b1028, 0.25);
     g.fillRect(4, 10, 17, 2);
     g.fillStyle(body, 1);
     g.fillRect(23, 6, 16, 12);
     g.fillStyle(roof, 1);
     g.fillRect(25, 4, 13, 3);
-    g.fillStyle(0x2b1b3d, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillRect(26, 7, 5, 4);
     g.fillRect(33, 7, 4, 4);
     g.fillStyle(0xffcf6a, 0.85);
@@ -712,28 +712,28 @@ function makeCar(scene, key, body, roof, variant) {
     g.fillStyle(roof, 1);
     g.fillRect(cabinX + 2, cabinTop, cabinW - 4, 2);
     // windows
-    g.fillStyle(0x2b1b3d, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillRect(cabinX + 3, 6, Math.floor(cabinW / 2) - 4, 4);
     g.fillRect(cabinX + Math.floor(cabinW / 2) + 1, 6, Math.floor(cabinW / 2) - 4, 4);
     g.fillStyle(0xffcf6a, 0.55);
     g.fillRect(cabinX + 4, 7, 2, 1);
     // side details
-    g.fillStyle(0x1b1029, 0.35);
+    g.fillStyle(0x1b1028, 0.35);
     g.fillRect(22, 10, 1, 7);
-    g.fillStyle(0xffd166, 1);
+    g.fillStyle(0xffb21a, 1);
     g.fillRect(38, 12, 2, 2);
     g.fillStyle(CORAL, 1);
     g.fillRect(3, 12, 2, 2);
   }
 
   // wheels
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillCircle(11, 18, 4);
   g.fillCircle(33, 18, 4);
   g.fillStyle(0x6a5a70, 1);
   g.fillCircle(11, 18, 1.5);
   g.fillCircle(33, 18, 1.5);
-  g.fillStyle(0x1b1029, 0.6);
+  g.fillStyle(0x1b1028, 0.6);
   g.fillRect(1, 15, 2, 2);
   g.fillRect(41, 15, 2, 2);
 
@@ -747,7 +747,7 @@ function makeBike(scene, key, frameColor) {
   const H = 18;
 
   // wheels
-  g.lineStyle(1, 0x1b1029, 1);
+  g.lineStyle(1, 0x1b1028, 1);
   g.strokeCircle(5, 12, 4);
   g.strokeCircle(15, 12, 4);
   g.fillStyle(frameColor, 1);
@@ -763,13 +763,13 @@ function makeBike(scene, key, frameColor) {
   g.lineBetween(9, 6, 10, 4);
 
   // seat, handlebar, basket
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(7, 4, 4, 2);
   g.fillRect(14, 4, 2, 1);
   g.fillRect(15, 4, 1, 3);
   g.fillStyle(GOLD, 1);
   g.fillRect(14, 6, 4, 3);
-  g.fillStyle(0x1b1029, 0.6);
+  g.fillStyle(0x1b1028, 0.6);
   g.fillRect(15, 7, 2, 1);
 
   g.generateTexture(key, W, H);
@@ -780,14 +780,14 @@ function makeStreetProps(scene) {
   // hydrant
   {
     const g = gfx(scene);
-    g.fillStyle(0x1b1029, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillRect(2, 11, 5, 2);
     g.fillStyle(CORAL, 1);
     g.fillRect(2, 4, 5, 7);
     g.fillCircle(4.5, 3, 2);
     g.fillStyle(0xffcf6a, 1);
     g.fillRect(3, 5, 3, 1);
-    g.fillStyle(0x1b1029, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillRect(0, 6, 2, 2);
     g.fillRect(7, 6, 2, 2);
     g.generateTexture('hydrant', 9, 13);
@@ -797,11 +797,11 @@ function makeStreetProps(scene) {
   // trash can
   {
     const g = gfx(scene);
-    g.fillStyle(0x1b1029, 0.3);
+    g.fillStyle(0x1b1028, 0.3);
     g.fillRect(1, 13, 8, 2);
     g.fillStyle(0x4f6f6a, 1);
     g.fillRect(2, 4, 6, 9);
-    g.fillStyle(0x2b1b3d, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillRect(1, 2, 8, 3);
     g.fillRect(5, 1, 3, 2);
     g.fillStyle(0x78a39a, 1);
@@ -835,15 +835,15 @@ function makeStreetProps(scene) {
   // street lamp
   {
     const g = gfx(scene);
-    g.fillStyle(0x1b1029, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillRect(2, 54, 6, 3);
     g.fillRect(4, 8, 2, 47);
     g.fillRect(3, 8, 4, 2);
-    g.fillStyle(0x2b1b3d, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillRect(2, 5, 6, 4);
     g.fillStyle(0x6a5a70, 1);
     g.fillRect(3, 6, 4, 2);
-    g.fillStyle(0xfff4e0, 0.28);
+    g.fillStyle(0xfff6dc, 0.28);
     g.fillRect(4, 6, 2, 1);
     g.generateTexture('streetlamp', 12, 58);
     g.destroy();
@@ -857,13 +857,13 @@ function makeLightCone(scene) {
   const W = 100;
   const H = 58;
 
-  g.fillStyle(0xffd166, 0.14);
+  g.fillStyle(0xffb21a, 0.14);
   g.fillTriangle(W / 2, 0, 0, H, W, H);
-  g.fillStyle(0xffd166, 0.11);
+  g.fillStyle(0xffb21a, 0.11);
   g.fillTriangle(W / 2, 0, W * 0.18, H, W * 0.82, H);
-  g.fillStyle(0xfff4e0, 0.08);
+  g.fillStyle(0xfff6dc, 0.08);
   g.fillTriangle(W / 2, 0, W * 0.32, H, W * 0.68, H);
-  g.fillStyle(0xffd166, 0.08);
+  g.fillStyle(0xffb21a, 0.08);
   g.fillRect(0, H - 4, W, 4);
 
   g.generateTexture('lightCone', W, H);
@@ -892,7 +892,7 @@ function makeSparkArc(scene) {
   g.lineBetween(40, 19, 49, 9);
 
   // hot white core
-  g.lineStyle(0.9, 0xfff4e0, 1);
+  g.lineStyle(0.9, 0xfff6dc, 1);
   g.lineBetween(4, 19, 10, 11);
   g.lineBetween(10, 11, 16, 17);
   g.lineBetween(16, 17, 22, 9);
@@ -920,7 +920,7 @@ export function makeLedgeTexture(scene, key, w, kind = 'fire') {
 
   if (kind === 'terrace') {
     // Low adobe street terrace with a tiled cap.
-    g.fillStyle(0x2b1b3d, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillRect(0, 0, w, 2);
     g.fillStyle(0xc46b4a, 1);
     g.fillRect(0, 2, w, 4);
@@ -935,7 +935,7 @@ export function makeLedgeTexture(scene, key, w, kind = 'fire') {
     g.fillRect(0, 20, w, 4);
     g.fillStyle(0x6a3d2e, 0.8);
     g.fillRect(0, 20, w, 1);
-    g.fillStyle(0x2b1b3d, 0.8);
+    g.fillStyle(0x1b1028, 0.8);
     g.fillRect(4, 22, 2, 2);
     g.fillRect(w - 6, 22, 2, 2);
   } else if (kind === 'tree') {
@@ -953,7 +953,7 @@ export function makeLedgeTexture(scene, key, w, kind = 'fire') {
     for (let x = 8; x < w; x += 18) g.fillCircle(x, 4, 3);
   } else if (kind === 'laundry') {
     // posts and line
-    g.fillStyle(0x2b1b3d, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillRect(0, 0, 2, 12);
     g.fillRect(w - 2, 0, 2, 12);
     g.fillStyle(0xd9b26a, 1);
@@ -966,17 +966,17 @@ export function makeLedgeTexture(scene, key, w, kind = 'fire') {
     for (let i = 0, x = 8; x < w - 10; i++, x += 13) {
       g.fillStyle(colors[i % 4], 1);
       g.fillRect(x, 3, 7, 5);
-      g.fillStyle(0x1b1029, 0.45);
+      g.fillStyle(0x1b1028, 0.45);
       g.fillRect(x + 2, 4, 1, 3);
       g.fillRect(x, 8, 7, 1);
       g.fillStyle(0xd9b26a, 1);
       g.fillRect(x + 3, 2, 1, 2);
     }
-    g.fillStyle(0x2b1b3d, 0.55);
+    g.fillStyle(0x1b1028, 0.55);
     g.fillRect(0, 10, w, 2);
   } else if (kind === 'roof') {
     // terracotta rooftop slab with a dark under-eave
-    g.fillStyle(0x2b1b3d, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillRect(0, 0, w, 2);
     g.fillStyle(0xc46b4a, 1);
     g.fillRect(0, 2, w, 5);
@@ -986,12 +986,12 @@ export function makeLedgeTexture(scene, key, w, kind = 'fire') {
     g.fillRect(0, 7, w, 1);
     g.fillStyle(0x9b5a3a, 1);
     for (let x = 4; x < w - 2; x += 9) g.fillRect(x, 2, 1, 5);
-    g.fillStyle(0x2b1b3d, 0.8);
+    g.fillStyle(0x1b1028, 0.8);
     g.fillRect(4, 10, 2, 2);
     g.fillRect(w - 6, 10, 2, 2);
   } else {
     // metal fire escape grating
-    g.fillStyle(0x2b1b3d, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillRect(0, 1, w, 3);
     g.fillRect(0, 8, w, 2);
     g.fillRect(0, 4, 2, 6);
@@ -1006,7 +1006,7 @@ export function makeLedgeTexture(scene, key, w, kind = 'fire') {
       g.fillRect(x, 4, 1, 4);
     }
     // hanging ladder supports
-    g.fillStyle(0x2b1b3d, 0.8);
+    g.fillStyle(0x1b1028, 0.8);
     g.fillRect(3, 9, 1, 3);
     g.fillRect(w - 5, 9, 1, 3);
   }
@@ -1025,7 +1025,7 @@ function makeGate(scene) {
   g.fillRect(8, 4, 20, 23);
 
   // posts and top beam
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(0, 0, 36, 4);
   g.fillRect(0, 0, 4, 30);
   g.fillRect(32, 0, 4, 30);
@@ -1038,7 +1038,7 @@ function makeGate(scene) {
   g.fillRect(34, 6, 1, 2);
 
   // gate leaves folded back against the posts
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(5, 6, 2, 20);
   g.fillRect(8, 6, 1, 20);
   g.fillRect(27, 6, 2, 20);
@@ -1063,7 +1063,7 @@ function makeGate(scene) {
   g.fillCircle(18, 3, 5);
   g.fillStyle(GOLD, 1);
   g.fillRect(16, 1, 4, 3);
-  g.fillStyle(0xfff4e0, 0.8);
+  g.fillStyle(0xfff6dc, 0.8);
   g.fillRect(17, 1, 2, 1);
 
   g.generateTexture('gate', W, H);
@@ -1080,7 +1080,7 @@ function makeTacoCart(scene) {
     g.fillStyle(i % 2 ? CORAL : CREAM, 1);
     g.fillTriangle(6 + i * 7, 8, 13 + i * 7, 8, 9.5 + i * 7, 0);
   }
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(21, 4, 1, 14);
 
   // cart body
@@ -1090,13 +1090,13 @@ function makeTacoCart(scene) {
   g.fillRect(3, 13, 38, 3);
   g.fillStyle(GOLD, 1);
   g.fillRect(6, 17, 11, 5);
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(7, 18, 9, 1);
   g.fillRect(18, 17, 9, 5);
   g.fillRect(29, 17, 8, 5);
 
   // grill + tacos
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(18, 15, 11, 2);
   g.fillStyle(CREAM, 1);
   g.fillRect(18, 14, 3, 2);
@@ -1107,13 +1107,13 @@ function makeTacoCart(scene) {
   g.fillRect(25, 16, 1, 1);
 
   // wheels
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillCircle(12, 26, 4);
   g.fillCircle(32, 26, 4);
   g.fillStyle(0x6a5a70, 1);
   g.fillCircle(12, 26, 1.5);
   g.fillCircle(32, 26, 1.5);
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(3, 24, 2, 3);
   g.fillRect(39, 24, 2, 3);
 
@@ -1127,14 +1127,14 @@ function makePolo(scene) {
   const H = 28;
 
   // shoes and jeans
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(3, 25, 4, 3);
   g.fillRect(9, 25, 4, 3);
   g.fillStyle(0x2f5f6a, 1);
   g.fillRect(4, 16, 8, 10);
   g.fillStyle(0x24484f, 1);
   g.fillRect(8, 18, 1, 7);
-  g.fillStyle(0xffd166, 1);
+  g.fillStyle(0xffb21a, 1);
   g.fillRect(4, 16, 8, 1);
 
   // shirt / broad shoulders
@@ -1143,13 +1143,13 @@ function makePolo(scene) {
   g.fillStyle(0xd9a47a, 1);
   g.fillRect(2, 10, 2, 7);
   g.fillRect(12, 10, 2, 7);
-  g.fillStyle(0xfff4e0, 0.5);
+  g.fillStyle(0xfff6dc, 0.5);
   g.fillRect(7, 11, 2, 4);
 
   // neck and head
   g.fillStyle(0xd9a47a, 1);
   g.fillRect(5, 4, 6, 6);
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(4, 2, 8, 3);
   g.fillRect(4, 4, 1, 3);
   g.fillRect(11, 4, 1, 3);
@@ -1157,14 +1157,14 @@ function makePolo(scene) {
   g.fillRect(5, 8, 6, 2);
   g.fillRect(6, 10, 4, 1);
   // eyes and smile
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(6, 6, 1, 1);
   g.fillRect(9, 6, 1, 1);
   g.fillStyle(0xb5533a, 1);
   g.fillRect(7, 10, 2, 1);
 
   // coral chest pocket / little apron line
-  g.fillStyle(0xffd166, 1);
+  g.fillStyle(0xffb21a, 1);
   g.fillRect(10, 11, 2, 1);
 
   g.generateTexture('polo', W, H);
@@ -1183,14 +1183,14 @@ function makeChihuahua(scene) {
   g.fillRect(2, 6, 2, 4);
   g.fillRect(3, 11, 2, 2);
   g.fillRect(9, 11, 2, 2);
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(11, 4, 1, 1);
   g.fillRect(12, 7, 1, 1);
   g.fillRect(10, 2, 2, 2);
   g.fillRect(12, 2, 2, 2);
   g.fillStyle(CORAL, 1);
   g.fillRect(9, 6, 4, 1);
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(1, 8, 2, 1);
 
   g.generateTexture('chihuahua', W, H);
@@ -1204,7 +1204,7 @@ function makeChihuahuaBoss(scene, key, pose) {
   const FUR = 0xe0a86a;
   const DARK = 0x9b6038;
   const LIGHT = 0xffd29b;
-  const INK = 0x1b1029;
+  const INK = 0x1b1028;
   const RED = 0xd94f4f;
 
   // paws and body
@@ -1270,7 +1270,7 @@ function makeBell(scene) {
   const H = 18;
 
   // Hanger, dark bell silhouette, gold body and clapper.
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(8, 0, 2, 2);
   g.fillRect(7, 1, 4, 1);
   g.fillRect(5, 2, 8, 1);
@@ -1290,11 +1290,11 @@ function makeBell(scene) {
   g.fillRect(9, 4, 1, 2);
   g.fillRect(4, 6, 1, 3);
 
-  g.fillStyle(0xfff4e0, 1);
+  g.fillStyle(0xfff6dc, 1);
   g.fillRect(6, 5, 1, 2);
   g.fillRect(10, 5, 1, 2);
 
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(8, 16, 2, 1);
 
   g.generateTexture('bell', W, H);
@@ -1307,7 +1307,7 @@ function makeBellPost(scene) {
   const H = 54;
 
   // Stone foot.
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(2, 50, 28, 4);
   g.fillStyle(0x8a4f3a, 1);
   g.fillRect(3, 49, 26, 1);
@@ -1315,7 +1315,7 @@ function makeBellPost(scene) {
   g.fillRect(4, 51, 24, 1);
 
   // Twin wooden uprights.
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(3, 10, 4, 40);
   g.fillRect(25, 10, 4, 40);
   g.fillStyle(0x8a4f3a, 1);
@@ -1326,7 +1326,7 @@ function makeBellPost(scene) {
   g.fillRect(26, 13, 1, 28);
 
   // Crossbeam and gold caps.
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(1, 8, 30, 4);
   g.fillStyle(0x8a4f3a, 1);
   g.fillRect(2, 9, 28, 2);
@@ -1337,7 +1337,7 @@ function makeBellPost(scene) {
   g.fillRect(24, 8, 2, 2);
 
   // Hanging ring and rope for the separate bell icon.
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(15, 12, 2, 8);
   g.fillStyle(0xd9b26a, 1);
   g.fillRect(16, 13, 1, 6);
@@ -1350,7 +1350,7 @@ function makeCrown(scene) {
   const g = gfx(scene);
   const W = 14;
   const H = 9;
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(1, 5, 12, 3);
   g.fillStyle(GOLD, 1);
   g.fillRect(2, 4, 10, 3);
@@ -1434,7 +1434,7 @@ function makeAgaveField(scene) {
   for (let x = 2; x < W; x += 9) g.fillRect(x, 12, 5, 1);
 
   // low stone edge
-  g.fillStyle(0x2b1b3d, 0.65);
+  g.fillStyle(0x1b1028, 0.65);
   g.fillRect(0, 23, W, 3);
   g.fillStyle(0x6a5a70, 1);
   for (let x = 0; x < W; x += 12) g.fillRect(x, 23, 8, 1);
@@ -1538,14 +1538,14 @@ function makeWaspNest(scene) {
   g.fillStyle(0x54382b, 1);
   g.fillRect(5, 6, 8, 1);
   g.fillRect(4, 11, 10, 1);
-  g.fillStyle(0x2b1b3d, 0.9);
+  g.fillStyle(0x1b1028, 0.9);
   g.fillCircle(9, 10, 2.2);
 
   // a couple of warning wasps
-  g.fillStyle(0xffd166, 1);
+  g.fillStyle(0xffb21a, 1);
   g.fillRect(1, 5, 1, 1);
   g.fillRect(16, 8, 1, 1);
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(2, 5, 1, 1);
   g.fillRect(15, 8, 1, 1);
 
@@ -1559,14 +1559,14 @@ function makeWaspSwarm(scene) {
   const W = 30;
   const H = 22;
   const wasp = (x, y, dir) => {
-    g.fillStyle(0xffd166, 1);
+    g.fillStyle(0xffb21a, 1);
     g.fillCircle(x, y, 1.8);
-    g.fillStyle(0x1b1029, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillRect(x - 0.5, y - 1, 1, 2.5);
-    g.fillStyle(0xfff4e0, 0.8);
+    g.fillStyle(0xfff6dc, 0.8);
     g.fillRect(x - 3, y - 3, 3, 1);
     g.fillRect(x + 1, y - 3, 3, 1);
-    g.fillStyle(0x1b1029, 0.8);
+    g.fillStyle(0x1b1028, 0.8);
     g.fillRect(x + dir * 3, y, 1, 1);
   };
   wasp(7, 14, -1);
@@ -1623,7 +1623,7 @@ function makeTimeShard(scene, key, night) {
     g.fillRect(11.5, 3.2, 1, 2.6);
     g.fillRect(10.8, 3.9, 2.4, 1);
   } else {
-    const glow = 0xffd166;
+    const glow = 0xffb21a;
 
     g.fillStyle(glow, 0.16);
     g.fillCircle(8, 8, 7.5);
@@ -1636,7 +1636,7 @@ function makeTimeShard(scene, key, night) {
       const half = 0.22;
       const inner = 4.4;
       const outer = 7;
-      g.fillStyle(i % 2 === 0 ? 0xf0a03c : glow, 1);
+      g.fillStyle(i % 2 === 0 ? 0xf07a28 : glow, 1);
       g.fillTriangle(
         8 + Math.cos(a - half) * inner,
         8 + Math.sin(a - half) * inner,
@@ -1649,7 +1649,7 @@ function makeTimeShard(scene, key, night) {
 
     g.fillStyle(glow, 1);
     g.fillCircle(8, 8, 4.4);
-    g.fillStyle(0xfff4e0, 1);
+    g.fillStyle(0xfff6dc, 1);
     g.fillCircle(8, 8, 3.2);
     g.fillStyle(0xffffff, 0.8);
     g.fillCircle(6.7, 6.7, 1.1);
@@ -1664,7 +1664,7 @@ function makeCat(scene, key, body, eye) {
   const g = gfx(scene);
   const W = 20;
   const H = 18;
-  const ink = 0x1b1029;
+  const ink = 0x1b1028;
 
   // long curling tail, drawn first so the haunch overlaps it
   g.lineStyle(2.4, ink, 0.95);
@@ -1704,7 +1704,7 @@ function makeCat(scene, key, body, eye) {
   g.fillStyle(ink, 0.2);
   g.fillRect(8, 2.2, 1, 2);
   g.fillRect(11, 2.2, 1, 2);
-  g.fillStyle(0xfff4e0, 0.9);
+  g.fillStyle(0xfff6dc, 0.9);
   g.fillCircle(10, 8.1, 2.5);
   g.fillStyle(ink, 0.25);
   g.fillRect(6.2, 7.2, 1, 2);
@@ -1719,9 +1719,9 @@ function makeCat(scene, key, body, eye) {
   g.fillRect(11.2, 5.7, 0.7, 1.8);
 
   // nose, mouth and whiskers
-  g.fillStyle(0xf26b5e, 1);
+  g.fillStyle(0xf24a2e, 1);
   g.fillTriangle(9.5, 7.4, 10.5, 7.4, 10, 8.1);
-  g.lineStyle(0.35, 0xfff4e0, 0.75);
+  g.lineStyle(0.35, 0xfff6dc, 0.75);
   g.lineBetween(8, 8, 3.5, 7);
   g.lineBetween(8, 8.5, 3.5, 9.2);
   g.lineBetween(12, 8, 16.5, 7);
@@ -1734,7 +1734,7 @@ function makeCat(scene, key, body, eye) {
   g.fillStyle(body, 1);
   g.fillRect(7, 14.5, 2, 2.8);
   g.fillRect(11, 14.5, 2, 2.8);
-  g.fillStyle(0xfff4e0, 0.75);
+  g.fillStyle(0xfff6dc, 0.75);
   g.fillRect(7, 16.8, 2.5, 1.2);
   g.fillRect(11, 16.8, 2.5, 1.2);
 
@@ -1742,7 +1742,7 @@ function makeCat(scene, key, body, eye) {
   g.fillStyle(ink, 0.18);
   g.fillRect(9, 10.5, 3, 1);
   g.fillRect(8, 12.5, 4, 1);
-  g.fillStyle(0xfff4e0, 0.35);
+  g.fillStyle(0xfff6dc, 0.35);
   g.fillRect(6, 3.2, 1.5, 1);
 
   g.generateTexture(key, W, H);
@@ -1752,11 +1752,11 @@ function makeCat(scene, key, body, eye) {
 // Warm bulb glow shown only at night, above the night overlay.
 function makeLampGlow(scene) {
   const g = gfx(scene);
-  g.fillStyle(0xffd166, 0.08);
+  g.fillStyle(0xffb21a, 0.08);
   g.fillCircle(12, 12, 12);
-  g.fillStyle(0xffd166, 0.16);
+  g.fillStyle(0xffb21a, 0.16);
   g.fillCircle(12, 12, 7);
-  g.fillStyle(0xfff4e0, 0.85);
+  g.fillStyle(0xfff6dc, 0.85);
   g.fillCircle(12, 12, 2.2);
   g.generateTexture('lampGlow', 24, 24);
   g.destroy();
@@ -1771,14 +1771,14 @@ function makeForegroundWindows(scene) {
   for (let row = 0; row < 2; row++) {
     const wy = 22 + row * 20;
     for (let wx = 9; wx < W - 10; wx += 19) {
-      g.fillStyle(0xffd166, 0.12);
+      g.fillStyle(0xffb21a, 0.12);
       g.fillRect(wx - 2, wy - 2, 14, 15);
       g.fillStyle(0xffcf6a, 0.95);
       g.fillRect(wx, wy, 10, 11);
-      g.fillStyle(0x1b1029, 0.7);
+      g.fillStyle(0x1b1028, 0.7);
       g.fillRect(wx + 4, wy, 1, 11);
       g.fillRect(wx, wy + 5, 10, 1);
-      g.fillStyle(0xfff4e0, 0.35);
+      g.fillStyle(0xfff6dc, 0.35);
       g.fillRect(wx + 1, wy + 1, 3, 4);
     }
   }
@@ -1791,14 +1791,14 @@ function makeShopfrontWindows(scene) {
   const g = gfx(scene);
   const W = 56;
   const H = 66;
-  g.fillStyle(0xffd166, 0.12);
+  g.fillStyle(0xffb21a, 0.12);
   g.fillRect(5, 21, 23, 20);
   g.fillStyle(0xffcf6a, 0.95);
   g.fillRect(8, 24, 17, 14);
-  g.fillStyle(0x1b1029, 0.75);
+  g.fillStyle(0x1b1028, 0.75);
   g.fillRect(16, 24, 1, 14);
   g.fillRect(8, 31, 17, 1);
-  g.fillStyle(0xfff4e0, 0.35);
+  g.fillStyle(0xfff6dc, 0.35);
   g.fillRect(9, 25, 3, 4);
   g.generateTexture('shopfrontWindows', W, H);
   g.destroy();
@@ -1815,7 +1815,7 @@ function makeBird(scene) {
   g.fillTriangle(9, 3, 12, 4, 9, 5);
   g.fillStyle(0x8fc3d6, 1);
   g.fillRect(3, 5, 5, 2);
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(9, 3, 1, 1);
   g.fillStyle(CORAL, 1);
   g.fillRect(5, 8, 1, 2);
@@ -1848,7 +1848,7 @@ function makeRooster(scene) {
   // beak, eye, legs
   g.fillStyle(GOLD, 1);
   g.fillRect(17, 8, 2, 1);
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(15, 7, 1, 1);
   g.fillRect(9, 19, 1, 4);
   g.fillRect(13, 19, 1, 4);
@@ -1856,7 +1856,7 @@ function makeRooster(scene) {
   g.fillRect(8, 23, 3, 1);
   g.fillRect(12, 23, 3, 1);
   // wing
-  g.fillStyle(0xffd166, 1);
+  g.fillStyle(0xffb21a, 1);
   g.fillRect(8, 12, 4, 3);
   g.fillStyle(0x8a4f3a, 1);
   g.fillRect(9, 13, 2, 1);
@@ -1872,7 +1872,7 @@ function makeFence(scene) {
   const H = 32;
 
   // posts
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(1, 2, 4, 30);
   g.fillRect(23, 2, 4, 30);
   g.fillStyle(0x8a4f3a, 1);
@@ -1886,17 +1886,17 @@ function makeFence(scene) {
   g.fillStyle(0xd9b26a, 1);
   for (let x = 7; x < 23; x += 5) {
     g.fillRect(x, 6, 2, 22);
-    g.fillStyle(0x2b1b3d, 0.35);
+    g.fillStyle(0x1b1028, 0.35);
     g.fillRect(x + 1, 6, 1, 22);
     g.fillStyle(0xd9b26a, 1);
   }
 
   // little “no further” sign
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(7, 13, 14, 7);
-  g.fillStyle(0xf26b5e, 1);
+  g.fillStyle(0xf24a2e, 1);
   g.fillRect(8, 14, 12, 5);
-  g.fillStyle(0xfff4e0, 1);
+  g.fillStyle(0xfff6dc, 1);
   g.fillRect(10, 16, 8, 1);
   g.fillRect(13, 15, 1, 3);
 
@@ -1916,17 +1916,17 @@ function makeForegroundHouse(scene, key, body, roof, trim) {
   g.fillRect(0, 0, W, 2);
   g.fillStyle(roof, 1);
   g.fillRect(0, 2, W, 7);
-  g.fillStyle(0x1b1029, 0.35);
+  g.fillStyle(0x1b1028, 0.35);
   g.fillRect(0, 8, W, 3);
   for (let x = 3; x < W; x += 9) {
-    g.fillStyle(0x1b1029, 0.22);
+    g.fillStyle(0x1b1028, 0.22);
     g.fillRect(x, 3, 1, 6);
   }
 
   // body / facade
   g.fillStyle(body, 1);
   g.fillRect(2, 11, W - 4, H - 11);
-  g.fillStyle(0x1b1029, 0.18);
+  g.fillStyle(0x1b1028, 0.18);
   g.fillRect(W - 7, 11, 5, H - 11);
   g.fillStyle(trim, 0.55);
   g.fillRect(4, 11, W - 8, 1);
@@ -1935,30 +1935,30 @@ function makeForegroundHouse(scene, key, body, roof, trim) {
   for (let row = 0; row < 2; row++) {
     const wy = 22 + row * 20;
     for (let wx = 9; wx < W - 10; wx += 19) {
-      g.fillStyle(0x1b1029, 0.85);
+      g.fillStyle(0x1b1028, 0.85);
       g.fillRect(wx - 1, wy - 1, 12, 13);
       g.fillStyle(0x3a2d43, 1);
       g.fillRect(wx, wy, 10, 11);
       g.fillStyle(0x6a5a70, 0.35);
       g.fillRect(wx + 1, wy + 1, 3, 4);
-      g.fillStyle(0x1b1029, 0.7);
+      g.fillStyle(0x1b1028, 0.7);
       g.fillRect(wx + 4, wy, 1, 11);
       g.fillRect(wx, wy + 5, 10, 1);
     }
   }
 
   // door + awning
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(W / 2 - 9, H - 22, 18, 21);
   g.fillStyle(0xd9b26a, 1);
   g.fillRect(W / 2 - 7, H - 20, 14, 19);
   g.fillStyle(trim, 1);
   g.fillRect(W / 2 - 11, H - 25, 22, 4);
   for (let i = 0; i < 4; i++) {
-    g.fillStyle(i % 2 ? trim : 0xfff4e0, 1);
+    g.fillStyle(i % 2 ? trim : 0xfff6dc, 1);
     g.fillRect(W / 2 - 9 + i * 5, H - 22, 5, 2);
   }
-  g.fillStyle(0xffd166, 1);
+  g.fillStyle(0xffb21a, 1);
   g.fillRect(W / 2 + 4, H - 12, 2, 2);
 
   // planters / rooftop details
@@ -1968,7 +1968,7 @@ function makeForegroundHouse(scene, key, body, roof, trim) {
   g.fillRect(8, H - 18, 2, 4);
   g.fillRect(12, H - 18, 2, 4);
 
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(48, 2, 12, 7);
   g.fillStyle(0xd9b26a, 1);
   g.fillRect(49, 3, 10, 2);
@@ -2353,7 +2353,7 @@ function makeDog(scene, key, pose) {
 
 function makeSpeechBubble(scene) {
   const g = gfx(scene);
-  const INK = 0x1b1029;
+  const INK = 0x1b1028;
   const W = 14;
   const H = 12;
 
@@ -2587,8 +2587,8 @@ function makeGoose(scene, key, pose) {
   const SHADE = 0xd6c8b2;
   const WING = 0xb9a98e;
   const WING_DARK = 0x8f816c;
-  const BEAK = 0xf0a03c;
-  const BEAK_DARK = 0xc97a25;
+  const BEAK = 0xf07a28;
+  const BEAK_DARK = 0xc24a1c;
   const INK = 0x1d1326;
 
   // Tail and body. A dark outline keeps the pale bird readable against the
@@ -2845,14 +2845,14 @@ function makeBonjoHouseWindows(scene) {
   const W = 130;
   const H = 80;
   const window = (x, y) => {
-    g.fillStyle(0xffd166, 0.12);
+    g.fillStyle(0xffb21a, 0.12);
     g.fillRect(x - 2, y - 2, 17, 16);
     g.fillStyle(0xffcf6a, 0.96);
     g.fillRect(x, y, 13, 12);
-    g.fillStyle(0x1b1029, 0.7);
+    g.fillStyle(0x1b1028, 0.7);
     g.fillRect(x + 6, y, 1, 12);
     g.fillRect(x, y + 5, 13, 1);
-    g.fillStyle(0xfff4e0, 0.38);
+    g.fillStyle(0xfff6dc, 0.38);
     g.fillRect(x + 1, y + 1, 4, 5);
   };
   window(14, 16);
@@ -2877,23 +2877,23 @@ function makePinata(scene) {
   g.fillTriangle(20, 21, 14, 13, 12, 10);
 
   // colored points
-  g.fillStyle(0xffd166, 1);
+  g.fillStyle(0xffb21a, 1);
   g.fillTriangle(12, 0, 9, 9, 15, 9);
-  g.fillStyle(0x6ec6a8, 1);
+  g.fillStyle(0x62c58c, 1);
   g.fillTriangle(1, 7, 9, 10, 12, 13);
   g.fillStyle(0xb45cd6, 1);
   g.fillTriangle(23, 7, 15, 10, 12, 13);
-  g.fillStyle(0xfff4e0, 1);
+  g.fillStyle(0xfff6dc, 1);
   g.fillTriangle(4, 21, 10, 13, 12, 10);
-  g.fillStyle(0xf26b5e, 1);
+  g.fillStyle(0xf24a2e, 1);
   g.fillTriangle(20, 21, 14, 13, 12, 10);
 
   // streamers
-  g.fillStyle(0xffd166, 1);
+  g.fillStyle(0xffb21a, 1);
   g.fillRect(6, 22, 1, 5);
   g.fillRect(12, 22, 1, 6);
   g.fillRect(18, 22, 1, 5);
-  g.fillStyle(0x6ec6a8, 1);
+  g.fillStyle(0x62c58c, 1);
   g.fillRect(9, 23, 1, 3);
   g.fillRect(15, 23, 1, 3);
 
@@ -2919,7 +2919,7 @@ function makeAwningStall(scene) {
   const H = 30;
 
   // upright posts, with a darker outline and warm wood highlight
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(5, 0, 4, H);
   g.fillRect(W - 9, 0, 4, H);
   g.fillStyle(0x8a4f3a, 1);
@@ -2932,7 +2932,7 @@ function makeAwningStall(scene) {
   // top rail
   g.fillStyle(0x5a3328, 1);
   g.fillRect(4, 0, W - 8, 3);
-  g.fillStyle(0x1b1029, 0.5);
+  g.fillStyle(0x1b1028, 0.5);
   g.fillRect(4, 3, W - 8, 1);
 
   // little diagonal braces under the canvas
@@ -2941,7 +2941,7 @@ function makeAwningStall(scene) {
   g.lineBetween(W - 8, 7, W - 15, 16);
 
   // feet
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(2, H - 4, 11, 4);
   g.fillRect(W - 13, H - 4, 11, 4);
   g.fillStyle(0x6a3d2e, 1);
@@ -2965,7 +2965,7 @@ function makeShopfront(scene) {
   g.fillRect(0, 0, W, H);
   g.fillStyle(0xc98a5e, 1);
   for (let y = 4; y < H; y += 7) g.fillRect(0, y, W, 1);
-  g.fillStyle(0x1b1029, 0.1);
+  g.fillStyle(0x1b1028, 0.1);
   g.fillRect(0, H - 3, W, 3);
 
   // terracotta coping and painted band
@@ -2979,19 +2979,19 @@ function makeShopfront(scene) {
   g.fillRect(0, 8, W, 1);
 
   // hanging sign above the shop window
-  g.fillStyle(0x1b1029, 0.8);
+  g.fillStyle(0x1b1028, 0.8);
   g.fillRect(4, 11, W - 8, 9);
-  g.fillStyle(0xffd166, 1);
+  g.fillStyle(0xffb21a, 1);
   g.fillRect(6, 13, W - 12, 5);
-  g.fillStyle(0x1b1029, 0.8);
+  g.fillStyle(0x1b1028, 0.8);
   for (let x = 8; x < W - 8; x += 6) g.fillRect(x, 14, 3, 1);
 
   // unlit shop window during the day; the lit layer is a night overlay
-  g.fillStyle(0x1b1029, 0.9);
+  g.fillStyle(0x1b1028, 0.9);
   g.fillRect(7, 23, 19, 16);
   g.fillStyle(0x3a2d43, 1);
   g.fillRect(8, 24, 17, 14);
-  g.fillStyle(0x1b1029, 0.75);
+  g.fillStyle(0x1b1028, 0.75);
   g.fillRect(16, 24, 1, 14);
   g.fillRect(8, 31, 17, 1);
   g.fillStyle(0x6a5a70, 0.35);
@@ -3002,11 +3002,11 @@ function makeShopfront(scene) {
   g.fillRect(W - 21, 45, 15, H - 45);
   g.fillStyle(0xd9b26a, 1);
   g.fillRect(W - 9, 56, 1, 1);
-  g.fillStyle(0x1b1029, 0.35);
+  g.fillStyle(0x1b1028, 0.35);
   g.fillRect(W - 21, 45, 15, 2);
 
   // awning mounting shadow and little iron brackets
-  g.fillStyle(0x1b1029, 0.28);
+  g.fillStyle(0x1b1028, 0.28);
   g.fillRect(2, 40, W - 4, 5);
   g.fillStyle(0x8f3f2e, 1);
   g.fillRect(3, 45, 2, 8);
@@ -3023,17 +3023,17 @@ function makeAwning(scene) {
 
   // striped canvas
   for (let i = 0; i < 10; i++) {
-    g.fillStyle(i % 2 ? 0xfff4e0 : 0xf26b5e, 1);
+    g.fillStyle(i % 2 ? 0xfff6dc : 0xf24a2e, 1);
     g.fillRect(i * 4, 0, 4, 8);
   }
 
   // scalloped edge
   for (let x = 0; x < W; x += 4) {
-    g.fillStyle((x / 4) % 2 ? 0xfff4e0 : 0xf26b5e, 1);
+    g.fillStyle((x / 4) % 2 ? 0xfff6dc : 0xf24a2e, 1);
     g.fillRect(x, 8, 4, 3);
   }
 
-  g.fillStyle(0x6ec6a8, 1);
+  g.fillStyle(0x62c58c, 1);
   g.fillRect(0, 7, W, 1);
   g.fillStyle(0x8f3f2e, 1);
   g.fillRect(0, 11, W, 1);
@@ -3046,13 +3046,13 @@ function makeAwning(scene) {
 
 function makeHeart(scene) {
   const g = rawGfx(scene);
-  g.fillStyle(0xd94f4f, 1);
+  g.fillStyle(0xe5263e, 1);
   g.fillRect(2, 1, 2, 2);
   g.fillRect(6, 1, 2, 2);
   g.fillRect(1, 3, 8, 4);
   g.fillRect(2, 7, 6, 2);
   g.fillRect(3, 9, 4, 1);
-  g.fillStyle(0xff9a9a, 1);
+  g.fillStyle(0xffb21a, 1);
   g.fillRect(2, 2, 1, 1);
   g.generateTexture('heart', 10, 10);
   g.destroy();
@@ -3062,7 +3062,7 @@ function makeLifeHeart(scene) {
   const g = rawGfx(scene);
   // Marigold rays and a dark medallion make the world pickup read larger
   // than the small hearts in the status HUD.
-  g.fillStyle(0xffd166, 1);
+  g.fillStyle(0xffb21a, 1);
   g.fillRect(7, 0, 2, 3);
   g.fillRect(7, 13, 2, 3);
   g.fillRect(0, 7, 3, 2);
@@ -3071,17 +3071,17 @@ function makeLifeHeart(scene) {
   g.fillRect(12, 2, 2, 2);
   g.fillRect(2, 12, 2, 2);
   g.fillRect(12, 12, 2, 2);
-  g.fillStyle(0xf4dfb0, 1);
+  g.fillStyle(0xf4dcae, 1);
   g.fillCircle(8, 8, 6);
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillCircle(8, 8, 5);
-  g.fillStyle(0xd94f4f, 1);
+  g.fillStyle(0xe5263e, 1);
   g.fillRect(5, 4, 2, 2);
   g.fillRect(9, 4, 2, 2);
   g.fillRect(4, 6, 8, 3);
   g.fillRect(5, 9, 6, 1);
   g.fillRect(6, 10, 4, 1);
-  g.fillStyle(0xff9a9a, 1);
+  g.fillStyle(0xffb21a, 1);
   g.fillRect(6, 5, 1, 1);
   g.generateTexture('lifeHeart', 16, 16);
   g.destroy();
@@ -3090,7 +3090,7 @@ function makeLifeHeart(scene) {
 function makeWingToken(scene) {
   const g = rawGfx(scene);
   // marigold rays around a dark medallion and a pale feather
-  g.fillStyle(0xffd166, 1);
+  g.fillStyle(0xffb21a, 1);
   g.fillRect(7, 0, 2, 3);
   g.fillRect(7, 13, 2, 3);
   g.fillRect(0, 7, 3, 2);
@@ -3099,17 +3099,17 @@ function makeWingToken(scene) {
   g.fillRect(12, 2, 2, 2);
   g.fillRect(2, 12, 2, 2);
   g.fillRect(12, 12, 2, 2);
-  g.fillStyle(0xf4dfb0, 1);
+  g.fillStyle(0xf4dcae, 1);
   g.fillCircle(8, 8, 6);
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillCircle(8, 8, 5);
 
   // three gold feather blades and a cream quill
-  g.fillStyle(0xffd166, 1);
+  g.fillStyle(0xffb21a, 1);
   g.fillTriangle(4, 10, 10, 4, 9, 10);
   g.fillTriangle(5, 11, 11, 5, 10, 11);
   g.fillTriangle(6, 12, 12, 6, 11, 12);
-  g.fillStyle(0xfff4e0, 1);
+  g.fillStyle(0xfff6dc, 1);
   g.fillRect(5, 10, 1, 1);
   g.fillRect(6, 9, 1, 1);
   g.fillRect(7, 8, 1, 1);
@@ -3180,7 +3180,7 @@ function makeConchaIcon(scene) {
   const OUTLINE = 0x704154;
   const SHELL = 0xf2a6b8;
   const SHELL_DARK = 0xd97a8e;
-  const CREAM = 0xfff4e0;
+  const CREAM = 0xfff6dc;
   const CRUST = 0xe8b27a;
   const LIGHT = 0xffd9e1;
 
@@ -3215,49 +3215,49 @@ function makeBonjoHouse(scene) {
   const H = 80;
 
   // shadow / base
-  g.fillStyle(0x1b1029, 0.28);
+  g.fillStyle(0x1b1028, 0.28);
   g.fillRect(4, H - 6, W - 8, 6);
 
   // adobe body
-  g.fillStyle(0xc98a5e, 1);
+  g.fillStyle(0xe3782f, 1);
   g.fillRect(2, 10, W - 4, H - 10);
-  g.fillStyle(0xa96a45, 0.5);
+  g.fillStyle(0xb84a28, 0.62);
   g.fillRect(W - 13, 10, 11, H - 10);
-  g.fillStyle(0xd99a63, 0.6);
+  g.fillStyle(0xffb24a, 0.8);
   g.fillRect(4, 10, W - 8, 1);
 
   // tiled roof and eave
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(INK, 1);
   g.fillRect(0, 0, W, 2);
-  g.fillStyle(0xb5533a, 1);
+  g.fillStyle(0xb52d36, 1);
   g.fillRect(0, 2, W, 8);
-  g.fillStyle(0xd9775a, 1);
+  g.fillStyle(0xf24a2e, 1);
   g.fillRect(0, 2, W, 2);
-  g.fillStyle(0x8f3f2e, 1);
+  g.fillStyle(0x7a1f2e, 1);
   for (let x = 0; x < W; x += 9) g.fillRect(x, 3, 1, 6);
-  g.fillStyle(0x8f3f2e, 1);
+  g.fillStyle(0x7a1f2e, 1);
   g.fillRect(0, 10, W, 2);
-  g.fillStyle(0x6a3d2e, 0.5);
+  g.fillStyle(0x5c1f35, 0.7);
   g.fillRect(5, 12, W - 10, 1);
 
   // floor trim
-  g.fillStyle(0xa96a45, 0.55);
+  g.fillStyle(0xb84a28, 0.65);
   g.fillRect(4, 33, W - 8, 2);
 
   // upper and lower windows
   const window = (x, y) => {
-    g.fillStyle(0x1b1029, 0.9);
+    g.fillStyle(INK, 0.95);
     g.fillRect(x - 1, y - 1, 15, 14);
-    g.fillStyle(0x3a2d43, 1);
+    g.fillStyle(0x241633, 1);
     g.fillRect(x, y, 13, 12);
-    g.fillStyle(0x6a5a70, 0.35);
+    g.fillStyle(0x77608f, 0.45);
     g.fillRect(x + 1, y + 1, 4, 5);
-    g.fillStyle(0x1b1029, 0.7);
+    g.fillStyle(INK, 0.8);
     g.fillRect(x + 6, y, 1, 12);
     g.fillRect(x, y + 5, 13, 1);
-    g.fillStyle(0xd9b26a, 1);
+    g.fillStyle(0xffb21a, 1);
     g.fillRect(x - 2, y + 13, 17, 2);
-    g.fillStyle(0x4f8877, 1);
+    g.fillStyle(0x178f8a, 1);
     g.fillRect(x + 1, y + 14, 3, 2);
     g.fillRect(x + 10, y + 14, 2, 2);
   };
@@ -3269,7 +3269,7 @@ function makeBonjoHouse(scene) {
   window(42, 36);
 
   // door under the CASA gateway
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(96, 49, 28, 31);
   g.fillStyle(0x8f5a2e, 1);
   g.fillRect(99, 52, 22, 28);
@@ -3277,27 +3277,27 @@ function makeBonjoHouse(scene) {
   g.fillRect(99, 53, 22, 4);
   g.fillStyle(0x5a3328, 1);
   g.fillRect(102, 60, 16, 20);
-  g.fillStyle(0xffd166, 1);
+  g.fillStyle(0xffb21a, 1);
   g.fillRect(116, 71, 2, 2);
   g.fillStyle(0x9a5a3c, 1);
   g.fillRect(93, 78, 34, 2);
 
   // flower boxes / little porch details
-  g.fillStyle(0x8f3f2e, 1);
+  g.fillStyle(0x7a1f2e, 1);
   g.fillRect(10, H - 8, 11, 5);
-  g.fillStyle(0x4f8877, 1);
+  g.fillStyle(0x178f8a, 1);
   g.fillRect(11, H - 13, 2, 5);
   g.fillRect(14, H - 15, 2, 7);
   g.fillRect(17, H - 12, 2, 4);
-  g.fillStyle(0xe85a4f, 1);
+  g.fillStyle(0xf24a2e, 1);
   g.fillRect(14, H - 16, 2, 2);
-  g.fillStyle(0x6f8a80, 1);
+  g.fillStyle(0x2fb5a0, 1);
   g.fillRect(82, H - 4, 9, 3);
-  g.fillStyle(0xf4dcc0, 1);
+  g.fillStyle(0xfff0cc, 1);
   g.fillRect(84, H - 6, 5, 2);
 
   // rooftop tank / pots
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(88, 2, 14, 8);
   g.fillStyle(0xd9b26a, 1);
   g.fillRect(89, 3, 12, 2);
@@ -3308,7 +3308,7 @@ function makeBonjoHouse(scene) {
   g.fillRect(27, 1, 2, 5);
 
   // small balcony rail above the door
-  g.fillStyle(0x2b1b3d, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(94, 39, 32, 2);
   for (let x = 96; x < 124; x += 6) g.fillRect(x, 39, 1, 5);
   g.fillStyle(0xe85a4f, 1);
@@ -3334,12 +3334,12 @@ function makeControlButtons(scene) {
   for (const [key, kind] of defs) {
     const g = rawGfx(scene);
 
-    g.fillStyle(0x1b1029, 1);
+    g.fillStyle(0x1b1028, 1);
     g.fillCircle(32, 32, 30);
-    g.lineStyle(3, 0xfff4e0, 1);
+    g.lineStyle(3.5, 0xfff6dc, 1);
     g.strokeCircle(32, 32, 30);
 
-    g.fillStyle(0xffd166, 1);
+    g.fillStyle(0xffb21a, 1);
     if (kind === 'left') {
       g.fillTriangle(40, 18, 40, 46, 20, 32);
     } else if (kind === 'right') {
@@ -3351,7 +3351,7 @@ function makeControlButtons(scene) {
       // speech bubble + three dots
       g.fillRect(17, 17, 30, 20);
       g.fillTriangle(23, 37, 33, 37, 25, 46);
-      g.fillStyle(0x1b1029, 1);
+      g.fillStyle(0x1b1028, 1);
       g.fillRect(24, 24, 4, 4);
       g.fillRect(30, 24, 4, 4);
       g.fillRect(36, 24, 4, 4);
@@ -3361,15 +3361,15 @@ function makeControlButtons(scene) {
       g.fillTriangle(55, 32, 35, 25, 35, 39);
       g.fillTriangle(32, 55, 25, 35, 39, 35);
       g.fillTriangle(9, 32, 29, 25, 29, 39);
-      g.fillStyle(0x1b1029, 1);
+      g.fillStyle(0x1b1028, 1);
       g.fillCircle(32, 32, 6);
-      g.fillStyle(0xfff4e0, 1);
+      g.fillStyle(0xfff6dc, 1);
       g.fillCircle(32, 32, 2);
     } else if (kind === 'slide') {
       // twin speed chevrons and a dust streak for the charge attack
       g.fillTriangle(17, 17, 32, 32, 17, 47);
       g.fillTriangle(32, 17, 47, 32, 32, 47);
-      g.fillStyle(0xf0a03c, 1);
+      g.fillStyle(0xf07a28, 1);
       g.fillRect(17, 50, 30, 3);
       g.fillRect(25, 56, 22, 2);
     } else {
@@ -3387,16 +3387,16 @@ function makePauseIcon(scene) {
   const W = 14;
   const H = 14;
 
-  g.fillStyle(0x1b1029, 1);
+  g.fillStyle(0x1b1028, 1);
   g.fillRect(0, 1, W, H - 2);
   g.fillRect(1, 0, W - 2, H);
-  g.lineStyle(1, 0xfff4e0, 0.9);
+  g.lineStyle(1.4, 0xfff6dc, 1);
   g.lineBetween(0.5, 0.5, W - 0.5, 0.5);
   g.lineBetween(W - 0.5, 0.5, W - 0.5, H - 0.5);
   g.lineBetween(W - 0.5, H - 0.5, 0.5, H - 0.5);
   g.lineBetween(0.5, H - 0.5, 0.5, 0.5);
 
-  g.fillStyle(0xffd166, 1);
+  g.fillStyle(0xffb21a, 1);
   g.fillRect(4, 3, 2, 8);
   g.fillRect(8, 3, 2, 8);
 

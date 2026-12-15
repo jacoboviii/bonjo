@@ -16,6 +16,7 @@ import {
   FOLK,
   FOLK_CSS,
   FONT,
+  DISPLAY_FONT,
   MENU_TEXT,
   GAME_TEXT,
 } from '../ui/FolkCard.js';
@@ -1185,7 +1186,7 @@ export default class Level1 extends Phaser.Scene {
         warning && Math.sin(seconds * 52) > 0 ? 1 : warning ? 0.62 : 1,
       );
       spark.pole.setTint(
-        live ? 0xc8efff : warningSparks ? 0xfff4e0 : 0xffffff,
+        live ? 0xc8efff : warningSparks ? 0xfff6dc : 0xffffff,
       );
       spark.arc
         .setVisible(live || warningSparks)
@@ -1729,7 +1730,7 @@ export default class Level1 extends Phaser.Scene {
 
     sfx.alarm();
     this.floatText(this.alarmCar.x, this.alarmCar.y - 38 * S, t('float.alarm'), FOLK_CSS.gold);
-    this.alarmCar.setTint(0xffd166);
+    this.alarmCar.setTint(0xffb21a);
     this.time.delayedCall(260, () => this.alarmCar?.clearTint());
     this.cameras.main.shake(120, 0.004);
     this.cameras.main.flash(100, 255, 209, 102);
@@ -1820,7 +1821,7 @@ export default class Level1 extends Phaser.Scene {
     this.spinTail = this.add.graphics().setDepth(9);
     const ring = this.add
       .circle(this.dog.x, this.dog.y, ringBase, 0x000000, 0)
-      .setStrokeStyle(3 * S, 0xffd166, 0.9)
+      .setStrokeStyle(3 * S, 0xffb21a, 0.9)
       .setDepth(9);
     this.spinRing = ring;
     this.tweens.add({
@@ -1916,7 +1917,7 @@ export default class Level1 extends Phaser.Scene {
     const tail = this.spinTail;
 
     tail.clear();
-    tail.lineStyle(6 * S, 0xf0a03c, 0.28);
+    tail.lineStyle(6 * S, 0xf07a28, 0.28);
     tail.beginPath();
     tail.arc(
       this.dog.x,
@@ -1927,7 +1928,7 @@ export default class Level1 extends Phaser.Scene {
       direction < 0,
     );
     tail.strokePath();
-    tail.lineStyle(3.5 * S, 0xffd166, 0.95);
+    tail.lineStyle(3.5 * S, 0xffb21a, 0.95);
     tail.beginPath();
     tail.arc(
       this.dog.x,
@@ -1942,9 +1943,9 @@ export default class Level1 extends Phaser.Scene {
     // Fluffy tail tip at the leading edge of the sweep.
     const tipX = this.dog.x + Math.cos(end) * tailRadius;
     const tipY = this.dog.y + Math.sin(end) * tailRadius;
-    tail.fillStyle(0xfff4e0, 0.95);
+    tail.fillStyle(0xfff6dc, 0.95);
     tail.fillCircle(tipX, tipY, 4 * S);
-    tail.fillStyle(0xf0a03c, 0.75);
+    tail.fillStyle(0xf07a28, 0.75);
     tail.fillCircle(
       tipX - Math.cos(end) * 2 * S,
       tipY - Math.sin(end) * 2 * S,
@@ -2428,7 +2429,7 @@ export default class Level1 extends Phaser.Scene {
       wasp.nest
         .setAngle(warning ? Math.sin(seconds * 50) * 3 : 0)
         .setAlpha(warning ? 0.78 : 1)
-        .setTint(active ? 0xffd166 : 0xffffff);
+        .setTint(active ? 0xffb21a : 0xffffff);
       wasp.swarm
         .setVisible(active || warningSwarms)
         .setAlpha(active ? 0.95 : 0.25)
@@ -2556,7 +2557,7 @@ export default class Level1 extends Phaser.Scene {
     this.checkpoint2 = this.physics.add
       .staticImage(CHECKPOINT2_X * S, CHECKPOINT_Y * S, 'balloon')
       .setDepth(ENTITY_DEPTH)
-      .setTint(0x6ec6a8);
+      .setTint(0x62c58c);
     this.checkpoint2.body.setSize(12 * S, 18 * S);
     this.physics.add.overlap(
       this.dog,
@@ -2961,8 +2962,8 @@ export default class Level1 extends Phaser.Scene {
       .setDepth(180)
       .setVisible(false);
     this.bossArrow = this.add
-      .triangle(0, 0, -7 * S, -7 * S, 9 * S, 0, -7 * S, 7 * S, 0xffd166)
-      .setStrokeStyle(1.5 * S, 0x1b1029, 1);
+      .triangle(0, 0, -7 * S, -7 * S, 9 * S, 0, -7 * S, 7 * S, FOLK.marigold)
+      .setStrokeStyle(2 * S, FOLK.ink, 1);
     this.bossTrackerLabel = this.add
       .text(0, 0, '', {
         fontFamily: FONT,
@@ -3027,11 +3028,11 @@ export default class Level1 extends Phaser.Scene {
     const statusW = this.compactLayout ? 132 : 84;
     this.statusPanel = this.add.graphics().setScrollFactor(0).setDepth(99);
     if (!this.compactLayout) {
-      this.statusPanel.fillStyle(0x1b1029, 0.42);
+      this.statusPanel.fillStyle(0x1b1028, 0.42);
       this.statusPanel.fillRect(4 * S, 4 * S, statusW * S, statusH * S);
-      this.statusPanel.lineStyle(1 * S, 0xfff4e0, 0.18);
+      this.statusPanel.lineStyle(1 * S, 0xfff6dc, 0.18);
       this.statusPanel.strokeRect(4 * S, 4 * S, statusW * S, statusH * S);
-      this.statusPanel.lineStyle(1 * S, 0xfff4e0, 0.16);
+      this.statusPanel.lineStyle(1 * S, 0xfff6dc, 0.16);
       this.statusPanel.lineBetween(8 * S, 44 * S, 84 * S, 44 * S);
     }
 
@@ -3159,13 +3160,14 @@ export default class Level1 extends Phaser.Scene {
     this.gatePromptCard = this.add.graphics();
     this.gatePromptTitle = this.add
       .text(0, 0, t('gate.question'), {
-        fontFamily: FONT,
-        fontStyle: 'bold',
-        fontSize: MENU_TEXT.heading,
+        fontFamily: DISPLAY_FONT,
+        fontStyle: 'normal',
+        fontSize: MENU_TEXT.heading * 1.18,
         color: FOLK_CSS.danger,
         align: 'center',
       })
-      .setOrigin(0.5);
+      .setOrigin(0.5)
+      .setShadow(2 * U, 2 * U, FOLK_CSS.ink, 0, true, true);
     this.gatePromptBody = this.add
       .text(0, 0, t('gate.questionBody'), {
         fontFamily: FONT,
@@ -3233,7 +3235,7 @@ export default class Level1 extends Phaser.Scene {
 
   createClockHud() {
     this.clockGlow = this.add
-      .circle(0, 0, 7 * S, 0xffd166, 0)
+      .circle(0, 0, 7 * S, 0xffb21a, 0)
       .setScrollFactor(0)
       .setDepth(99)
       .setVisible(false);
@@ -3295,10 +3297,10 @@ export default class Level1 extends Phaser.Scene {
     const night = this.phase === 'night';
     const r = 6.5 * S;
     const minutes = this.getTimeOfDayMinutes();
-    const handColor = night ? 0x9fd8ff : 0xffd166;
+    const handColor = night ? 0x9fd8ff : 0xffb21a;
 
     g.clear();
-    g.fillStyle(0x1b1029, 0.72);
+    g.fillStyle(0x1b1028, 0.72);
     g.fillCircle(0, 0, r);
     g.lineStyle(1 * S, handColor, 0.95);
     g.strokeCircle(0, 0, r);
@@ -3306,7 +3308,7 @@ export default class Level1 extends Phaser.Scene {
     for (let i = 0; i < 12; i++) {
       const angle = -Math.PI / 2 + (i * Math.PI) / 6;
       const inner = r * (i % 3 === 0 ? 0.7 : 0.82);
-      g.lineStyle((i % 3 === 0 ? 1.2 : 0.8) * S, 0xfff4e0, 0.7);
+      g.lineStyle((i % 3 === 0 ? 1.2 : 0.8) * S, 0xfff6dc, 0.7);
       g.lineBetween(
         Math.cos(angle) * inner,
         Math.sin(angle) * inner,
@@ -3320,7 +3322,7 @@ export default class Level1 extends Phaser.Scene {
     const hourAngle =
       -Math.PI / 2 + ((minutes % 720) / 720) * Math.PI * 2;
 
-    g.lineStyle(1.6 * S, 0xfff4e0, 0.95);
+    g.lineStyle(1.6 * S, 0xfff6dc, 0.95);
     g.lineBetween(
       0,
       0,
@@ -3348,7 +3350,7 @@ export default class Level1 extends Phaser.Scene {
   flashClock() {
     if (!this.clockGlow || !this.clockGraphics || !this.clockText) return;
 
-    const color = this.phase === 'night' ? 0x9fd8ff : 0xffd166;
+    const color = this.phase === 'night' ? 0x9fd8ff : 0xffb21a;
 
     this.tweens.killTweensOf(this.clockGlow);
     this.clockGlow
@@ -4039,9 +4041,9 @@ export default class Level1 extends Phaser.Scene {
         50 * S,
         t(this.levelData.introKey || 'level.intro'),
         {
-          fontFamily: FONT,
-          fontStyle: 'bold',
-          fontSize: GAME_TEXT.display,
+          fontFamily: DISPLAY_FONT,
+          fontStyle: 'normal',
+          fontSize: GAME_TEXT.display * 1.18,
           color: FOLK_CSS.cream,
           stroke: FOLK_CSS.ink,
           strokeThickness: 3 * S,
@@ -4052,7 +4054,8 @@ export default class Level1 extends Phaser.Scene {
       .setOrigin(0.5)
       .setScrollFactor(0)
       .setDepth(100)
-      .setAlpha(0);
+      .setAlpha(0)
+      .setShadow(2 * U, 2 * U, FOLK_CSS.ink, 0, true, true);
 
     this.tweens.add({
       targets: this.introLabel,
@@ -4217,14 +4220,23 @@ export default class Level1 extends Phaser.Scene {
     const pipGap = this.compactLayout ? 9 : 10;
     for (let i = 0; i < maxFlaps; i++) {
       const x = (pipStartX + i * pipGap) * S;
+      const r = (this.compactLayout ? 5.2 : 4.1) * S;
+      const pts = [
+        { x, y: 10 * S - r },
+        { x: x + r * 0.82, y: 10 * S },
+        { x, y: 10 * S + r },
+        { x: x - r * 0.82, y: 10 * S },
+      ];
       if (i < this.dog.flaps) {
-        this.pips.fillStyle(0xffd166, 1);
-        this.pips.fillCircle(x, 10 * S, (this.compactLayout ? 4.8 : 3.8) * S);
-        this.pips.lineStyle(1 * S, 0x2b1b3d, 0.5);
-        this.pips.strokeCircle(x, 10 * S, (this.compactLayout ? 4.8 : 3.8) * S);
+        this.pips.fillStyle(FOLK.marigold, 1);
+        this.pips.fillPoints(pts, true);
+        this.pips.lineStyle(1.5 * S, FOLK.ink, 1);
+        this.pips.strokePoints(pts, true);
       } else {
-        this.pips.lineStyle(1 * S, 0xfff4e0, 0.45);
-        this.pips.strokeCircle(x, 10 * S, (this.compactLayout ? 4.8 : 3.8) * S);
+        this.pips.fillStyle(FOLK.ink, 0.38);
+        this.pips.fillPoints(pts, true);
+        this.pips.lineStyle(1.2 * S, FOLK.cream, 0.6);
+        this.pips.strokePoints(pts, true);
       }
     }
 
@@ -4266,15 +4278,17 @@ export default class Level1 extends Phaser.Scene {
     this.statusHungerLabel?.setColor(this.hunger < 25 ? FOLK_CSS.danger : FOLK_CSS.gold);
 
     this.hungerBar.clear();
-    this.hungerBar.fillStyle(0x2b1b3d, 0.8);
     const hungerX = this.compactLayout ? 84 * S : 30 * S;
     const hungerY = this.compactLayout ? 7 * S : 31 * S;
+    this.hungerBar.fillStyle(FOLK.ink, 0.85);
+    this.hungerBar.fillRect(hungerX + 2 * S, hungerY + 2.5 * S, 44 * S, 6 * S);
+    this.hungerBar.fillStyle(FOLK.ink, 0.92);
     this.hungerBar.fillRect(hungerX, hungerY, 44 * S, 6 * S);
-    this.hungerBar.lineStyle(1 * S, 0xfff4e0, 0.55);
+    this.hungerBar.lineStyle(1.4 * S, FOLK.ink, 1);
     this.hungerBar.strokeRect(hungerX, hungerY, 44 * S, 6 * S);
 
     const width = Math.max(0, (this.hunger / this.maxHunger) * 42 * S);
-    this.hungerBar.fillStyle(this.hunger < 25 ? 0xf26b5e : 0xf0a03c, 1);
+    this.hungerBar.fillStyle(this.hunger < 25 ? FOLK.coral : FOLK.marigold, 1);
     this.hungerBar.fillRect(hungerX + 1 * S, hungerY + 1 * S, width, 4 * S);
 
     const label = this.phase === 'day' ? t('hud.day') : t('hud.night');
@@ -4750,7 +4764,7 @@ export default class Level1 extends Phaser.Scene {
       texture: boss.texture,
       runTexture: boss.runTexture,
       scale: boss.scale ?? 1.35,
-      tint: boss.tint === undefined ? 0xffd166 : boss.tint,
+      tint: boss.tint === undefined ? 0xffb21a : boss.tint,
       health: boss.health ?? 5,
       baseSpeed: boss.baseSpeed ?? 62,
       chaseSpeed: boss.chaseSpeed ?? 142,
@@ -4846,23 +4860,24 @@ export default class Level1 extends Phaser.Scene {
       this.phaseBanner.destroy();
     }
 
-    const fontSize = GAME_TEXT.heading;
+    const fontSize = GAME_TEXT.heading * 1.12;
 
     this.phaseBanner = this.add
       .text(this.scale.width / 2, 72 * S, text, {
-        fontFamily: FONT,
-        fontStyle: 'bold',
+        fontFamily: DISPLAY_FONT,
+        fontStyle: 'normal',
         fontSize,
         color,
         stroke: FOLK_CSS.ink,
-        strokeThickness: Math.max(2, fontSize * 0.16),
+        strokeThickness: Math.max(2, fontSize * 0.14),
         align: 'center',
         wordWrap: { width: this.scale.width - 40 * U },
       })
       .setOrigin(0.5)
       .setScrollFactor(0)
       .setDepth(100)
-      .setAlpha(0);
+      .setAlpha(0)
+      .setShadow(2 * U, 2 * U, FOLK_CSS.ink, 0, true, true);
 
     this.tweens.add({
       targets: this.phaseBanner,
@@ -4892,7 +4907,7 @@ export default class Level1 extends Phaser.Scene {
   spawnImpactBurst(
     x,
     y,
-    { color = 0xffd166, radius = 13 * S, width = 2.5 * S, duration = 220, puffs = 3 } = {},
+    { color = 0xffb21a, radius = 13 * S, width = 2.5 * S, duration = 220, puffs = 3 } = {},
   ) {
     const start = 3 * S;
     const ring = this.add
@@ -4920,7 +4935,7 @@ export default class Level1 extends Phaser.Scene {
   onAttackHit(target, kind) {
     const config = {
       spin: {
-        color: 0xffd166,
+        color: 0xffb21a,
         radius: 13 * S,
         width: 2.5 * S,
         duration: 200,
@@ -4929,7 +4944,7 @@ export default class Level1 extends Phaser.Scene {
         shakeIntensity: 0.0018,
       },
       slide: {
-        color: 0xfff4e0,
+        color: 0xfff6dc,
         radius: 20 * S,
         width: 3.5 * S,
         duration: 260,
@@ -5023,7 +5038,7 @@ export default class Level1 extends Phaser.Scene {
         dog.x - dog.facing * Phaser.Math.Between(4 * S, 10 * S),
         dog.y + Phaser.Math.Between(-4 * S, 7 * S),
         Phaser.Math.Between(1 * S, 2 * S),
-        Math.random() < 0.5 ? 0xffd166 : 0xf0a03c,
+        Math.random() < 0.5 ? 0xffb21a : 0xf07a28,
         0.9,
       )
       .setDepth(8);
@@ -5063,13 +5078,13 @@ export default class Level1 extends Phaser.Scene {
     // A stretched meteor head that follows the whole dash.
     this.slideAura?.destroy();
     this.slideAura = this.add
-      .ellipse(this.dog.x, this.dog.y, 34 * S, 20 * S, 0xffd166, 0.08)
-      .setStrokeStyle(2 * S, 0xffd166, 0.72)
+      .ellipse(this.dog.x, this.dog.y, 34 * S, 20 * S, 0xffb21a, 0.08)
+      .setStrokeStyle(2 * S, 0xffb21a, 0.72)
       .setDepth(9);
 
     const ring = this.add
       .circle(this.dog.x, this.dog.y + 6 * S, 3 * S, 0x000000, 0)
-      .setStrokeStyle(2 * S, 0xffd166, 0.7)
+      .setStrokeStyle(2 * S, 0xffb21a, 0.7)
       .setDepth(9);
     this.tweens.add({
       targets: ring,
@@ -5470,7 +5485,7 @@ export default class Level1 extends Phaser.Scene {
       if (now < (rival.nextHit || 0)) return false;
       rival.nextHit = now + (opts.source === 'spin' ? 350 : 520);
       rival.health = Math.max(0, rival.health - amount);
-      rival.setTint(0xfff4e0);
+      rival.setTint(0xfff6dc);
       this.time.delayedCall(140, () => {
         if (!rival.active || rival.defeated) return;
         if (rival.baseTint !== null) rival.setTint(rival.baseTint);
@@ -5905,10 +5920,12 @@ export default class Level1 extends Phaser.Scene {
       .setAlpha(0);
 
     const panel = this.add.graphics();
-    panel.fillStyle(FOLK.ink, 0.9);
-    panel.fillRoundedRect(-w / 2, -h / 2, w, h, 8 * U);
-    panel.lineStyle(1 * U, FOLK.mint, 0.95);
-    panel.strokeRoundedRect(-w / 2, -h / 2, w, h, 8 * U);
+    panel.fillStyle(FOLK.ink, 0.96);
+    panel.fillRect(-w / 2 + 3 * U, -h / 2 + 3.5 * U, w, h);
+    panel.fillStyle(FOLK.ink, 1);
+    panel.fillRect(-w / 2, -h / 2, w, h);
+    panel.lineStyle(2 * U, FOLK.mint, 1);
+    panel.strokeRect(-w / 2, -h / 2, w, h);
     const title = this.add
       .text(0, -10 * U, t('respawn.title'), {
         fontFamily: FONT,
@@ -6007,14 +6024,15 @@ export default class Level1 extends Phaser.Scene {
 
     const title = this.add
       .text(W / 2, 40 * S, titleText, {
-        fontFamily: FONT,
-        fontStyle: 'bold',
-        fontSize: MENU_TEXT.display,
+        fontFamily: DISPLAY_FONT,
+        fontStyle: 'normal',
+        fontSize: MENU_TEXT.display * 1.18,
         color: titleColor,
       })
       .setOrigin(0.5)
       .setScrollFactor(0)
-      .setDepth(202);
+      .setDepth(202)
+      .setShadow(2.5 * U, 2.5 * U, FOLK_CSS.ink, 0, true, true);
 
     let epilogue = null;
     if (epilogueText) {

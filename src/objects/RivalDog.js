@@ -65,8 +65,8 @@ export default class RivalDog extends Phaser.Physics.Arcade.Sprite {
     this.stunUntil = this.scene.time.now + ms;
     this.stunSlideUntil = 0;
     this.body.setVelocityX(0);
-    this.setTint(0xfff4e0);
-    this.scene.floatText(this.x, this.y - 22 * S, '!', '#ffd166');
+    this.setTint(0xfff6dc);
+    this.scene.floatText(this.x, this.y - 22 * S, '!', '#ffc21a');
   }
 
   restoreBaseTint() {
@@ -89,8 +89,8 @@ export default class RivalDog extends Phaser.Physics.Arcade.Sprite {
     this.setTexture(this.idleTexture);
     this.setFlipX(this.dir < 0);
     this.setScale(this.baseScale * 1.07, this.baseScale * 0.84);
-    this.setTint(0xfff4e0);
-    this.scene.floatText(this.x, this.y - 24 * S, '!', '#ffd166');
+    this.setTint(0xfff6dc);
+    this.scene.floatText(this.x, this.y - 24 * S, '!', '#ffc21a');
     sfx.growl();
   }
 
@@ -273,7 +273,7 @@ export default class RivalDog extends Phaser.Physics.Arcade.Sprite {
 
   bark() {
     sfx.bark();
-    this.scene.floatText(this.x, this.y - 20 * S, t('bark'), '#ffd166');
+    this.scene.floatText(this.x, this.y - 20 * S, t('bark'), '#ffc21a');
   }
 
   playPose(rate) {

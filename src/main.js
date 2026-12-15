@@ -35,7 +35,7 @@ function createGame() {
     parent: 'game',
     width: GAME_WIDTH,
     height: GAME_HEIGHT,
-    backgroundColor: '#1b1029',
+    backgroundColor: '#1b1028',
     pixelArt: true,
     roundPixels: true,
     scale: {
@@ -55,12 +55,13 @@ function createGame() {
 
 async function bootGame() {
   // Phaser bakes text into canvas textures at creation time. Make sure the
-  // pixel face is available before Title builds its first label.
+  // display and body faces are available before Title builds its first label.
   try {
     await Promise.race([
       Promise.all([
         document.fonts.load('400 16px "Pixelify Sans"'),
         document.fonts.load('700 16px "Pixelify Sans"'),
+        document.fonts.load('400 16px "Bangers"'),
         document.fonts.ready,
       ]),
       new Promise((resolve) => setTimeout(resolve, 1500)),

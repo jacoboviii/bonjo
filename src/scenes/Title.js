@@ -4,8 +4,10 @@ import { t, getLang, setLang, toggleLang } from '../i18n.js';
 import {
   drawFolkCard,
   addMenuButton,
+  FOLK,
   FOLK_CSS,
   FONT,
+  DISPLAY_FONT,
   MENU_TEXT,
 } from '../ui/FolkCard.js';
 import { parallaxScale } from '../motion.js';
@@ -67,9 +69,28 @@ export default class Title extends Phaser.Scene {
       .setScale(0.85);
 
     // atmosphere: city recedes, sitting dog and title copy stay clear
-    this.add.rectangle(W / 2, H / 2, W, H, 0x2b5a86, 0.14);
+    this.add.rectangle(W / 2, H / 2, W, H, 0x1b1028, 0.18);
 
-    // Hand-painted street card framing the hero
+    // Raw folk-poster sunburst behind the card.
+    const rays = this.add.graphics();
+    const cx = W / 2;
+    const cy = 88 * S;
+    const far = Math.max(W, H) * 1.2;
+    for (let i = 0; i < 24; i++) {
+      const a0 = (i * Math.PI * 2) / 24;
+      const a1 = a0 + Math.PI / 30;
+      rays.fillStyle(i % 2 === 0 ? FOLK.marigold : FOLK.coral, 0.16);
+      rays.fillTriangle(
+        cx + Math.cos(a0) * 58 * S,
+        cy + Math.sin(a0) * 58 * S,
+        cx + Math.cos(a0) * far,
+        cy + Math.sin(a0) * far,
+        cx + Math.cos(a1) * far,
+        cy + Math.sin(a1) * far,
+      );
+    }
+
+    // Hand-cut street card framing the hero
     this.titleCard = this.add.graphics();
     drawFolkCard(
       this.titleCard,
@@ -114,13 +135,14 @@ export default class Title extends Phaser.Scene {
     });
 
     this.add
-      .text(W / 2, 28 * S, 'BONJO', {
-        fontFamily: FONT,
-        fontStyle: 'bold',
-        fontSize: MENU_TEXT.display,
+      .text(W / 2, 26 * S, 'BONJO', {
+        fontFamily: DISPLAY_FONT,
+        fontStyle: 'normal',
+        fontSize: MENU_TEXT.display * 1.22,
         color: FOLK_CSS.coral,
       })
-      .setOrigin(0.5);
+      .setOrigin(0.5)
+      .setShadow(3 * U, 3 * U, FOLK_CSS.ink, 0, true, true);
 
     this.add
       .text(W / 2, 48 * S, t('title.subtitle'), {
@@ -158,7 +180,7 @@ export default class Title extends Phaser.Scene {
       depth: 8,
     });
     this.tweens.add({
-      targets: [prompt.bg, prompt.text],
+      targets: [prompt.bg, prompt.text, prompt.shadow],
       alpha: 0.8,
       duration: 620,
       yoyo: true,
